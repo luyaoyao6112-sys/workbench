@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>我的工作台</title>
+<style>
+:root {
+  --primary: #6C5CE7;
+  --primary-light: #A29BFE;
+  --primary-dark: #5547C0;
+  --accent: #00CEC9;
+  --accent-light: #81ECEC;
+  --bg: #F0F2F5;
+  --card: #FFFFFF;
+  --text: #2D3436;
+  --text-light: #636E72;
+  --text-lighter: #B2BEC3;
+  --success: #00B894;
+  --warning: #FDCB6E;
+  --danger: #FF7675;
+  --radius: 16px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 20px 20px 30px;
+  border-radius: 0 0 28px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 150px;
+  height: 150px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.header-greeting {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.header-name {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-date {
+  font-size: 12px;
+  opacity: 0.7;
+  background: rgba(255,255,255,0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.header-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.header-tag {
+  font-size: 11px;
+  background: rgba(255,255,255,0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Progress Summary ===== */
+.progress-summary {
+  margin: -22px 16px 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+}
+
+.progress-item {
+  text-align: center;
+  flex: 1;
+}
+
+.progress-circle {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  position: relative;
+}
+
+.progress-circle svg {
+  transform: rotate(-90deg);
+}
+
+.progress-circle .bg-ring {
+  fill: none;
+  stroke: #F0F2F5;
+  stroke-width: 5;
+}
+
+.progress-circle .fg-ring {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-circle .progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  padding: 20px 16px 100px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title .emoji {
+  font-size: 20px;
+}
+
+.section-title .count {
+  font-size: 12px;
+  color: var(--text-lighter);
+  font-weight: 400;
+  margin-left: auto;
+}
+
+/* ===== Task Cards ===== */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.task-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.task-card:active {
+  transform: scale(0.98);
+}
+
+.task-card.completed {
+  opacity: 0.55;
+}
+
+.task-card.completed .task-name {
+  text-decoration: line-through;
+}
+
+.task-checkbox {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  margin-top: 2px;
+}
+
+.task-card.completed .task-checkbox {
+  background: var(--primary);
+}
+
+.task-checkbox svg {
+  width: 14px;
+  height: 14px;
+  fill: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.task-card.completed .task-checkbox svg {
+  opacity: 1;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.task-desc {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.task-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.task-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.badge-english { background: #E8F5E9; color: #2E7D32; }
+.badge-ai { background: #E3F2FD; color: #1565C0; }
+.badge-job { background: #FFF3E0; color: #E65100; }
+.badge-review { background: #F3E5F5; color: #7B1FA2; }
+
+.task-time {
+  font-size: 11px;
+  color: var(--text-lighter);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ===== Job Cards ===== */
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.job-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+  transition: all 0.25s ease;
+}
+
+.job-card:active {
+  transform: scale(0.98);
+}
+
+.job-card.hot {
+  border-left-color: var(--danger);
+}
+
+.job-card.match-high {
+  border-left-color: var(--success);
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.job-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.job-company {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.job-salary {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--danger);
+  white-space: nowrap;
+}
+
+.job-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.job-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: #F0F2F5;
+  color: var(--text-light);
+}
+
+.job-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F0F2F5;
+}
+
+.match-bar {
+  flex: 1;
+  height: 6px;
+  background: #F0F2F5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.match-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.match-text {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.job-reason {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #F8F9FF;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.job-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.job-btn {
+  flex: 1;
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.job-btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.job-btn-outline {
+  background: #F0F2F5;
+  color: var(--text-light);
+}
+
+.job-btn:active {
+  transform: scale(0.96);
+}
+
+.job-btn.applied {
+  background: var(--success);
+  color: white;
+}
+
+/* ===== Learning Path ===== */
+.learning-path {
+  margin-bottom: 28px;
+}
+
+.phase-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.phase-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.phase-1::before { background: linear-gradient(90deg, #00CEC9, #81ECEC); }
+.phase-2::before { background: linear-gradient(90deg, #6C5CE7, #A29BFE); }
+.phase-3::before { background: linear-gradient(90deg, #E17055, #FDCB6E); }
+
+.phase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.phase-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.phase-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.phase-badge.active { background: #E8F5E9; color: #00B894; }
+.phase-badge.locked { background: #F0F2F5; color: #B2BEC3; }
+
+.phase-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phase-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.phase-item-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+  background: var(--primary-light);
+}
+
+.phase-item.done .phase-item-dot {
+  background: var(--success);
+}
+
+.phase-item.done span {
+  text-decoration: line-through;
+  color: var(--text-lighter);
+}
+
+.phase-item-link {
+  font-size: 11px;
+  color: var(--primary);
+  text-decoration: underline;
+  margin-top: 2px;
+  display: inline-block;
+}
+
+/* ===== Tracker ===== */
+.tracker-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.tracker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #F5F6F7;
+}
+
+.tracker-row:last-child { border-bottom: none; }
+
+.tracker-label {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tracker-value {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.streak-display {
+  display: flex;
+  gap: 4px;
+}
+
+.streak-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.streak-dot.done { background: var(--success); color: white; }
+.streak-dot.undone { background: #F0F2F5; color: var(--text-lighter); }
+.streak-dot.today { background: var(--primary); color: white; }
+
+/* ===== Bottom Nav ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: var(--card);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 24px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-lighter);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 4px 12px;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* ===== Pages ===== */
+.page {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.job-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #6C5CE7;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.job-source-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* ===== Job Detail Modal ===== */
+.job-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.job-modal-overlay.show {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 1;
+}
+.job-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  background: #f7f7fa;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow: hidden;
+}
+.job-modal-overlay.show .job-modal {
+  transform: translateY(0);
+}
+.job-modal-header {
+  flex-shrink: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 16px;
+  background: white;
+  border-bottom: 1px solid #eee;
+}
+.job-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+.job-modal-close:active {
+  background: #f0f0f0;
+}
+.job-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 80px;
+}
+/* Modal content sections */
+.jm-hero {
+  background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+  color: white;
+  padding: 20px 18px 18px;
+}
+.jm-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.jm-company-row {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.jm-salary {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.jm-status-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.jm-status-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  white-space: nowrap;
+}
+.jm-status-badge.active {
+  background: rgba(0, 200, 83, 0.35);
+}
+.jm-section {
+  background: white;
+  margin: 8px 12px;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.jm-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.jm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.jm-list li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-light);
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 4px;
+}
+.jm-list li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  position: absolute;
+  left: 4px;
+  top: 8px;
+}
+.jm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.jm-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #f0f0f3;
+  color: #666;
+}
+.jm-match-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.jm-match-bar {
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.jm-match-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s;
+}
+.jm-match-text {
+  font-size: 12px;
+  font-weight: 700;
+}
+.jm-reason {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-light);
+  background: #f0f7ff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.jm-company-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+.jm-apply-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background: white;
+  border-top: 1px solid #eee;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  z-index: 1001;
+}
+.jm-apply-btn {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.jm-apply-btn.primary {
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  color: white;
+}
+.jm-apply-btn.secondary {
+  background: #f0f0f3;
+  color: #333;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ===== English Section ===== */
+.english-card {
+  background: linear-gradient(135deg, #00B894 0%, #00CEC9 100%);
+  color: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(0,184,148,0.25);
+}
+
+.english-card .ec-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.english-card .ec-desc {
+  font-size: 12px;
+  opacity: 0.9;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.english-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.english-word {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  backdrop-filter: blur(10px);
+}
+
+.english-link {
+  display: inline-block;
+  margin-top: 10px;
+  background: rgba(255,255,255,0.25);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: white;
+}
+
+/* ===== AI Tools ===== */
+.ai-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ai-tool {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ai-tool:active {
+  transform: scale(0.95);
+}
+
+.ai-tool-icon {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.ai-tool-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-tool-desc {
+  font-size: 10px;
+  color: var(--text-lighter);
+  margin-top: 2px;
+}
+
+/* ===== Tip Card ===== */
+.tip-card {
+  background: linear-gradient(135deg, #FD79A8 0%, #FDCB6E 100%);
+  color: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(253,121,168,0.2);
+}
+
+.tip-card .tc-label {
+  font-size: 11px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.tip-card .tc-text {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ===== Time Budget Card ===== */
+.time-budget-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.tb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.tb-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tb-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tb-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 12px 0;
+  background: #F8F9FF;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.tb-item {
+  text-align: center;
+  flex: 1;
+}
+
+.tb-icon {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.tb-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tb-label {
+  font-size: 10px;
+  color: var(--text-lighter);
+  margin-top: 2px;
+}
+
+.tb-divider {
+  width: 1px;
+  height: 40px;
+  background: #E0E0E0;
+}
+
+.tb-note {
+  font-size: 11px;
+  color: var(--text-lighter);
+  line-height: 1.5;
+}
+
+/* ===== Phase Summary Bar ===== */
+.phase-summary {
+  margin-bottom: 14px;
+}
+
+.phase-summary-bar {
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 38px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ps-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.phase-1-seg { background: #00CEC9; }
+.phase-2-seg { background: #6C5CE7; }
+.phase-3-seg { background: #E17055; }
+.phase-4-seg { background: #FD79A8; }
+.phase-5-seg { background: #0984E3; }
+
+/* Updated Phase Card */
+.phase-time {
+  font-size: 11px;
+  color: var(--text-lighter);
+  margin-left: auto;
+  margin-right: 8px;
+  font-weight: 400;
+}
+
+.phase-desc {
+  font-size: 12px;
+  color: var(--text-lighter);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F0F2F5;
+}
+
+.phase-divider {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px dashed #E8E8E8;
+}
+
+.phase-subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin: 10px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.phase-item .time-tag {
+  font-size: 10px;
+  color: var(--text-lighter);
+  background: #F5F6F7;
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-lighter);
+}
+
+.empty-state .emoji {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* ===== Fitness Page ===== */
+.fitness-hero {
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A24 100%);
+  color: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(238,90,36,0.25);
+}
+.fitness-hero .fh-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.fitness-hero .fh-subtitle { font-size: 12px; opacity: 0.9; line-height: 1.5; }
+
+.weekly-plan-mini {
+  display: flex; gap: 5px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.weekly-day {
+  flex: 1; min-width: 68px; background: var(--card); border-radius: 10px;
+  padding: 10px 6px; text-align: center; box-shadow: var(--shadow);
+  font-size: 10px; font-weight: 600; transition: all 0.2s; border: 2px solid transparent;
+}
+.weekly-day.today { border-color: var(--primary); background: #F8F6FF; }
+.weekly-day.rest { background: #F5F5F5; color: var(--text-lighter); }
+.weekly-day .wd-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+.weekly-day .wd-label { font-size: 9px; color: var(--text-lighter); }
+
+.workout-day-indicator {
+  background: var(--card); border-radius: 14px; padding: 16px;
+  box-shadow: var(--shadow); margin-bottom: 16px; display: flex; align-items: center; gap: 14px;
+}
+.wdi-icon { font-size: 36px; flex-shrink: 0; }
+.wdi-info { flex: 1; }
+.wdi-label { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.wdi-desc { font-size: 12px; color: var(--text-light); }
+.wdi-duration { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+.wdi-rest {
+  background: #E8F5E9; color: #2E7D32; font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 12px;
+}
+
+.exercise-card-f {
+  background: var(--card); border-radius: 14px; padding: 16px;
+  box-shadow: var(--shadow); margin-bottom: 12px; border-left: 4px solid #EE5A24;
+  transition: all 0.25s ease; cursor: pointer;
+}
+.exercise-card-f:active { transform: scale(0.98); }
+.exercise-card-f.done { opacity: 0.55; border-left-color: var(--success); }
+.exercise-card-f.done .ex-name { text-decoration: line-through; }
+.ex-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+}
+.ex-name { font-size: 16px; font-weight: 700; }
+.ex-target {
+  font-size: 11px; padding: 3px 8px; border-radius: 8px;
+  background: #FFF3E0; color: #E65100;
+}
+.ex-detail {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.ex-detail-item {
+  font-size: 11px; color: var(--text-light); display: flex; align-items: center; gap: 3px;
+}
+.ex-tip, .ex-thin-tip {
+  font-size: 11px; border-radius: 8px; padding: 8px 10px; line-height: 1.5; margin-bottom: 8px;
+}
+.ex-tip { color: #6D4C00; background: #FFF8E1; }
+.ex-thin-tip { color: #1565C0; background: #E3F2FD; }
+.ex-actions {
+  display: flex; gap: 8px;
+}
+.ex-btn {
+  flex: 1; font-size: 12px; padding: 8px; border-radius: 10px; border: none;
+  font-weight: 600; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.ex-btn-video {
+  background: linear-gradient(135deg, #FF6B6B, #EE5A24); color: white; text-decoration: none;
+}
+.ex-btn-done { background: #F0F2F5; color: var(--text-light); }
+.ex-btn-done.is-done { background: var(--success); color: white; }
+.ex-btn:active { transform: scale(0.96); }
+
+/* Timer */
+.ex-timer-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  padding: 10px 12px; background: linear-gradient(135deg, #F8F9FA, #E9ECEF);
+  border-radius: 12px;
+}
+.ex-timer-ring-wrap { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
+.ex-timer-ring-bg { fill: none; stroke: #DEE2E6; stroke-width: 4; }
+.ex-timer-ring-fg {
+  fill: none; stroke: var(--primary); stroke-width: 4;
+  stroke-linecap: round; transform: rotate(-90deg); transform-origin: 26px 26px;
+  transition: stroke-dashoffset 0.3s, stroke 0.3s;
+}
+.ex-timer-ring-fg.danger { stroke: #E74C3C; }
+.ex-timer-ring-fg.warn  { stroke: #F39C12; }
+.ex-timer-ring-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--text);
+}
+.ex-timer-info { flex: 1; min-width: 0; }
+.ex-timer-display { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--text); }
+.ex-timer-display.done { color: var(--success); }
+.ex-timer-label { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+.ex-timer-btn-wrap { display: flex; gap: 6px; }
+.ex-timer-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: none;
+  font-size: 16px; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.ex-timer-btn.start  { background: var(--primary); color: white; }
+.ex-timer-btn.pause { background: #F39C12; color: white; }
+.ex-timer-btn.reset { background: #E0E0E0; color: #555; font-size: 13px; }
+.ex-timer-btn.start:active, .ex-timer-btn.pause:active, .ex-timer-btn.reset:active { transform: scale(0.9); }
+.exercise-card-f.timer-active       { border-left-color: var(--primary); box-shadow: 0 0 0 2px rgba(108,92,231,0.15); }
+.exercise-card-f.timer-active .ex-timer-row { background: linear-gradient(135deg, #F3F0FF, #E8E4FF); }
+.exercise-card-f.timer-done-flash   { animation: timerDonePulse 0.6s ease 3; }
+@keyframes timerDonePulse {
+  0%, 100% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 0 4px rgba(39,174,96,0.3); }
+}
+
+.fitness-thin-tips {
+  background: linear-gradient(135deg, #0984E3 0%, #74B9FF 100%);
+  color: white; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(9,132,227,0.25);
+}
+.ftt-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.ftt-list { list-style: none; padding: 0; }
+.ftt-list li {
+  font-size: 12px; line-height: 1.7; opacity: 0.95;
+  padding-left: 14px; position: relative; margin-bottom: 4px;
+}
+.ftt-list li::before { content: '●'; position: absolute; left: 0; top: 0; font-size: 8px; opacity: 0.7; }
+
+.all-ex-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.all-ex-item {
+  background: var(--card); border-radius: 10px; padding: 12px 14px;
+  box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; font-size: 13px;
+}
+.all-ex-icon { font-size: 24px; flex-shrink: 0; }
+.all-ex-name { font-weight: 600; }
+.all-ex-target { font-size: 11px; color: var(--text-light); }
+.all-ex-link {
+  margin-left: auto; font-size: 11px; color: var(--primary); text-decoration: none;
+  font-weight: 600; white-space: nowrap;
+}
+
+/* ===== Data Management ===== */
+.header-data-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.2); color: white; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.header-data-btn:active { transform: scale(0.9); }
+.header-data-btn svg { width: 18px; height: 18px; }
+
+.data-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 1000; display: none; align-items: flex-end; justify-content: center;
+}
+.data-modal-overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+.data-modal {
+  width: 100%; max-width: 430px; background: var(--bg); border-radius: 20px 20px 0 0;
+  padding: 24px 20px 32px; max-height: 80vh; overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.dm-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+}
+.dm-title { font-size: 18px; font-weight: 700; }
+.dm-close {
+  width: 32px; height: 32px; border: none; background: #F0F0F3; border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.dm-section { margin-bottom: 20px; }
+.dm-section-title {
+  font-size: 13px; font-weight: 600; color: var(--text-light); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.dm-btn {
+  width: 100%; padding: 14px; border: none; border-radius: 12px;
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px;
+}
+.dm-btn:active { transform: scale(0.97); }
+.dm-btn-export { background: var(--primary); color: white; }
+.dm-btn-import { background: #F0F0F3; color: var(--text); }
+.dm-btn-clear { background: #FFEBEE; color: #E53935; }
+.dm-info {
+  font-size: 12px; color: var(--text-lighter); text-align: center; line-height: 1.6;
+  padding: 12px; background: #F8F9FA; border-radius: 10px; margin-top: 8px;
+}
+.dm-stats {
+  display: flex; gap: 8px; margin-bottom: 16px;
+}
+.dm-stat-item {
+  flex: 1; text-align: center; padding: 12px 8px; border-radius: 10px;
+  background: #F8F9FA;
+}
+.dm-stat-num { font-size: 20px; font-weight: 800; color: var(--primary); }
+.dm-stat-label { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+/* Save indicator */
+.save-indicator {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%) translateY(-40px);
+  background: var(--success); color: white; padding: 6px 16px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; z-index: 2000; opacity: 0;
+  transition: all 0.3s ease; pointer-events: none; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(39,174,96,0.3);
+}
+.save-indicator.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== Responsive ===== */
+@media (min-width: 431px) {
+  body {
+    box-shadow: 0 0 40px rgba(0,0,0,0.08);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-greeting" id="greeting">下午好</div>
+      <div class="header-name">我的工作台</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="header-date" id="todayDate">加载中...</div>
+      <button class="header-data-btn" id="dataMgrBtn" title="数据管理">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Progress Summary ===== -->
+<div class="progress-summary">
+  <div class="progress-item">
+    <div class="progress-circle" id="taskProgress">
+      <svg width="56" height="56">
+        <circle class="bg-ring" cx="28" cy="28" r="24"/>
+        <circle class="fg-ring" cx="28" cy="28" r="24" stroke="#6C5CE7" stroke-dasharray="150.8" stroke-dashoffset="150.8" id="taskRing"/>
+      </svg>
+      <span class="progress-text" id="taskPercent">0%</span>
+    </div>
+    <div class="progress-label">今日任务</div>
+  </div>
+  <div class="progress-item">
+    <div class="progress-circle">
+      <svg width="56" height="56">
+        <circle class="bg-ring" cx="28" cy="28" r="24"/>
+        <circle class="fg-ring" cx="28" cy="28" r="24" stroke="#00B894" stroke-dasharray="150.8" stroke-dashoffset="45.24" id="englishRing"/>
+      </svg>
+      <span class="progress-text" id="englishPercent">70%</span>
+    </div>
+    <div class="progress-label">英语学习</div>
+  </div>
+  <div class="progress-item">
+    <div class="progress-circle">
+      <svg width="56" height="56">
+        <circle class="bg-ring" cx="28" cy="28" r="24"/>
+        <circle class="fg-ring" cx="28" cy="28" r="24" stroke="#E17055" stroke-dasharray="150.8" stroke-dashoffset="105.56" id="aiRing"/>
+      </svg>
+      <span class="progress-text" id="aiPercent">30%</span>
+    </div>
+    <div class="progress-label">AI学习</div>
+  </div>
+</div>
+
+<!-- ===== Main Content ===== -->
+<div class="main-content">
+
+  <!-- ===== Page: Today ===== -->
+  <div class="page active" id="page-today">
+
+    <div class="tip-card">
+      <div class="tc-label">今日寄语</div>
+      <div class="tc-text" id="dailyTip">加载中...</div>
+    </div>
+
+    <div class="section-title">
+      <span class="emoji">📋</span>
+      今日任务
+      <span class="count" id="taskCount">0/0</span>
+    </div>
+    <div class="task-list" id="taskList"></div>
+
+    <div class="english-card">
+      <div class="ec-title">多邻国英语 - 每日30分钟</div>
+      <div class="ec-desc">结合产品经理职场英语，每天坚持打卡，为外企面试做准备</div>
+      <div class="english-words" id="englishWords"></div>
+      <a href="https://www.duolingo.com" target="_blank" class="english-link">去多邻国学习 →</a>
+    </div>
+
+    <div class="section-title">
+      <span class="emoji">🔥</span>
+      连续打卡
+      <span class="count" id="streakCount">0天</span>
+    </div>
+    <div class="tracker-card">
+      <div class="streak-display" id="streakDisplay"></div>
+      <div style="margin-top:12px; font-size:12px; color:var(--text-light);">坚持每天完成全部任务，保持连续打卡记录！</div>
+    </div>
+
+  </div>
+
+  <!-- ===== Page: Jobs ===== -->
+  <div class="page" id="page-jobs">
+
+    <div class="section-title">
+      <span class="emoji">💼</span>
+      招聘推荐
+      <span class="count" id="jobCount">12个在招岗位</span>
+    </div>
+
+    <div style="background:#E8F0FE; border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:12px; color:#1565C0; line-height:1.6;">
+      基于你的工作经历，为你筛选了宁波地区<strong>最新在招</strong>的产品经理岗位，多渠道实时同步。点击「查看详情」查看完整岗位信息，底部可一键前往招聘平台投递
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:16px;">
+      <button id="refreshJobsBtn" style="flex:1; background:linear-gradient(135deg,#6C5CE7,#A29BFE); color:white; border:none; border-radius:10px; padding:10px; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        刷新最新岗位
+      </button>
+      <a href="https://m.zhaopin.com/search/kw99QL4RSEp8W_city654" target="_blank" style="flex:1; background:white; color:#6C5CE7; border:1.5px solid #6C5CE7; border-radius:10px; padding:10px; font-size:13px; font-weight:600; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        更多岗位
+      </a>
+    </div>
+
+    <div class="job-list" id="jobList"></div>
+
+    <div class="tracker-card">
+      <div class="tracker-row">
+        <div class="tracker-label">📤 已投递</div>
+        <div class="tracker-value" id="appliedCount">0</div>
+      </div>
+      <div class="tracker-row">
+        <div class="tracker-label">📞 收到面试</div>
+        <div class="tracker-value" id="interviewCount">0</div>
+      </div>
+      <div class="tracker-row">
+        <div class="tracker-label">✅ 已Offer</div>
+        <div class="tracker-value" id="offerCount">0</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Page: Learn ===== -->
+  <div class="page" id="page-learn">
+
+    <div class="section-title">
+      <span class="emoji">🤖</span>
+      AI学习路径
+      <span class="count">10周速成 · 边上班边学</span>
+    </div>
+
+    <div class="time-budget-card">
+      <div class="tb-header">
+        <span class="tb-title">⏰ 每周时间预算</span>
+        <span class="tb-total">18小时/周</span>
+      </div>
+      <div class="tb-grid">
+        <div class="tb-item">
+          <div class="tb-icon">🌙</div>
+          <div class="tb-value">10h</div>
+          <div class="tb-label">工作日·每晚2小时</div>
+        </div>
+        <div class="tb-divider"></div>
+        <div class="tb-item">
+          <div class="tb-icon">☀️</div>
+          <div class="tb-value">8h</div>
+          <div class="tb-label">周末·每天4小时</div>
+        </div>
+      </div>
+      <div class="tb-note">周一至周五每晚2h，周六周日各4h，利用通勤/午休碎片时间消化理论</div>
+    </div>
+
+    <div class="phase-summary">
+      <div class="phase-summary-bar">
+        <div class="ps-segment phase-1-seg" style="width:20%"><span>认知启蒙</span></div>
+        <div class="ps-segment phase-2-seg" style="width:20%"><span>Prompt深入</span></div>
+        <div class="ps-segment phase-3-seg" style="width:20%"><span>行业场景</span></div>
+        <div class="ps-segment phase-4-seg" style="width:20%"><span>实战项目</span></div>
+        <div class="ps-segment phase-5-seg" style="width:20%"><span>求职冲刺</span></div>
+      </div>
+    </div>
+
+    <div class="learning-path" id="learningPath"></div>
+
+    <div class="section-title">
+      <span class="emoji">🛠️</span>
+      AI工具速用
+      <span class="count">日常提效</span>
+    </div>
+    <div class="ai-tools-grid" id="aiTools"></div>
+
+    <div class="section-title">
+      <span class="emoji">📚</span>
+      推荐资源
+      <span class="count">收藏学习</span>
+    </div>
+    <div class="tracker-card" id="resources"></div>
+
+  </div>
+
+  <!-- ===== Page: Fitness ===== -->
+  <div class="page" id="page-fitness">
+
+    <div class="section-title">
+      <span class="emoji">💪</span>
+      每日锻炼
+      <span class="count">私教定制 · 瘦人增肌</span>
+    </div>
+
+    <div class="fitness-hero">
+      <div class="fh-title">🏋️ 私教定制训练计划</div>
+      <div class="fh-subtitle">9项核心练习，3天轮换制，每天约30分钟。专为瘦人体质设计，侧重力量增长与核心稳定，而非减脂。</div>
+    </div>
+
+    <div class="section-title" style="font-size:14px;">📅 本周计划</div>
+    <div class="weekly-plan-mini" id="weeklyPlanMini"></div>
+
+    <div id="workoutDayIndicator"></div>
+
+    <div class="section-title" style="font-size:14px;">
+      🎯 今日训练
+      <span class="count" id="workoutProgress">0/0</span>
+    </div>
+    <div id="exerciseList"></div>
+
+    <div class="fitness-thin-tips">
+      <div class="ftt-title">💡 瘦人增肌要点</div>
+      <ul class="ftt-list" id="thinTipsList"></ul>
+    </div>
+
+    <div class="section-title" style="font-size:14px;">
+      📋 全部9项练习
+    </div>
+    <div class="all-ex-list" id="allExercises"></div>
+
+  </div>
+
+</div>
+
+<!-- ===== Bottom Nav ===== -->
+<div class="bottom-nav">
+  <div class="nav-item active" data-page="today">
+    <svg viewBox="0 0 24 24"><path d="M12 2L2 9v13h6v-7h8v7h6V9z"/></svg>
+    <span>今日</span>
+  </div>
+  <div class="nav-item" data-page="jobs">
+    <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+    <span>招聘</span>
+  </div>
+  <div class="nav-item" data-page="learn">
+    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+    <span>学习</span>
+  </div>
+  <div class="nav-item" data-page="fitness">
+    <svg viewBox="0 0 24 24"><path d="M6.5 5.5A1.5 1.5 0 1 1 5 7a1.5 1.5 0 0 1 1.5-1.5zm13 0A1.5 1.5 0 1 1 18 7a1.5 1.5 0 0 1 1.5-1.5zM7 9h10v1H7zm0 3h10v1H7zm4 3h2l-1 5h-2z"/></svg>
+    <span>锻炼</span>
+  </div>
+</div>
+
+<!-- ===== Job Detail Modal ===== -->
+<div class="job-modal-overlay" id="jobModalOverlay">
+  <div class="job-modal" id="jobModal">
+    <div class="job-modal-header">
+      <button class="job-modal-close" id="jobModalClose">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 6L6 19M6 6l13 13"/></svg>
+      </button>
+    </div>
+    <div class="job-modal-body" id="jobModalBody"></div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== Save Indicator ===== -->
+<div class="save-indicator" id="saveIndicator">✓ 已保存</div>
+
+<!-- ===== Data Management Modal ===== -->
+<div class="data-modal-overlay" id="dataModalOverlay">
+  <div class="data-modal">
+    <div class="dm-header">
+      <div class="dm-title">📦 数据管理</div>
+      <button class="dm-close" id="dmClose">✕</button>
+    </div>
+    <div class="dm-stats" id="dmStats"></div>
+    <div class="dm-section">
+      <div class="dm-section-title">☁️ 备份与恢复</div>
+      <button class="dm-btn dm-btn-export" id="dmExport">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        导出数据备份
+      </button>
+      <button class="dm-btn dm-btn-import" id="dmImport">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        从文件恢复
+      </button>
+      <input type="file" id="dmFileInput" accept=".json" style="display:none">
+    </div>
+    <div class="dm-section">
+      <div class="dm-section-title">⚠️ 危险操作</div>
+      <button class="dm-btn dm-btn-clear" id="dmClear">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        清空所有数据
+      </button>
+    </div>
+    <div class="dm-info" id="dmInfo"></div>
+  </div>
+</div>
+
+<script>
+// ===== Data =====
+const today = new Date().toISOString().split('T')[0];
+
+// Daily tasks
+const defaultTasks = [
+  { id: 't1', name: '多邻国英语学习', desc: '完成30分钟英语课程，重点学习产品经理职场英语词汇', time: '30分钟', badge: 'english', badgeText: '英语' },
+  { id: 't2', name: 'AI学习 - Prompt Engineering', desc: '学习CRISPE/CoT提示词框架，用AI优化一份产品需求文档', time: '1小时', badge: 'ai', badgeText: 'AI' },
+  { id: 't3', name: '查看招聘信息并投递', desc: '浏览今日推荐岗位，投递至少1个匹配岗位，记录投递情况', time: '30分钟', badge: 'job', badgeText: '求职' },
+  { id: 't4', name: 'AI产品案例拆解', desc: '今天拆解一个AI产品案例（如DeepSeek/Manus），分析其产品设计和商业模式', time: '30分钟', badge: 'ai', badgeText: 'AI' },
+  { id: 't5', name: '每日复盘', desc: '记录今日学习收获、求职进展、明日计划', time: '15分钟', badge: 'review', badgeText: '复盘' },
+];
+
+// English words for PM
+const englishWords = [
+  'Product Roadmap', 'User Story', 'PRD', 'Sprint', 'Stakeholder',
+  'KPI', 'OKR', 'A/B Testing', 'User Journey', 'Wireframe',
+  'Go-to-Market', 'MVP', 'Agile', 'Backlog', 'Churn Rate'
+];
+
+// Jobs - 最新在招岗位（多渠道，均为进行中状态）
+const jobs = [
+  {
+    id: 'j1',
+    title: 'AI产品经理(石化行业)',
+    company: '和利时集团',
+    salary: '2-4万·14薪',
+    location: '宁波·鄞州区',
+    experience: '3-5年',
+    education: '本科',
+    tags: ['AI产品', '上市公司', '14薪', '鄞州'],
+    match: 95,
+    matchLevel: 'high',
+    hot: true,
+    status: '在招中',
+    activeTime: '昨日活跃',
+    reason: '上市公司+AI产品方向+14薪。要求熟悉AI应用逻辑，能独立完成业务场景分析和AI需求定义，完美匹配你的复合背景。',
+    source: '智联招聘',
+    url: 'https://m.zhaopin.com/jobs/CC000145900J40790919901.htm',
+    desc: [
+      '深入石化行业一线场景，挖掘生产运营、设备监测等业务的痛点需求',
+      '基于时序数据特征、工业物联网(IIoT)数据及业务规则，设计AI产品解决方案（如产量预测、故障预警、能耗优化、智能安检等）',
+      '制定产品Roadmap，明确功能模块、技术路径及商业化目标',
+      '主导时序大模型、预测性维护、异常检测等AI模型的业务落地'
+    ],
+    reqs: [
+      '本科及以上学历，人工智能、数据科学、石油工程、自动化等相关专业',
+      '熟悉AI应用基本逻辑，能独立完成业务场景分析和AI需求定义',
+      '熟悉石化行业业务流程及工业互联网场景（优先考虑）'
+    ],
+    companyInfo: '和利时始创于1993年，中国领先的自动化与信息技术解决方案供应商，上市公司，员工3000余人。业务集中在工业自动化、轨道交通自动化和医疗自动化三大领域。'
+  },
+  {
+    id: 'j2',
+    title: 'AI产品经理',
+    company: '宁波格上新能源',
+    salary: '1.1-2.2万',
+    location: '宁波·余姚',
+    experience: '5-10年',
+    education: '本科',
+    tags: ['AI产品', '智能体', '新能源', '余姚'],
+    match: 93,
+    matchLevel: 'high',
+    hot: true,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: '主导智能体平台架构设计与搭建，要求懂大模型+智能体+系统集成，完美匹配你的AI学习路径和复合背景。',
+    source: '智联招聘',
+    url: 'https://m.zhaopin.com/jobs/CC505909030J40865700105.htm',
+    desc: [
+      '主导公司智能体平台的架构设计与搭建，定义核心功能模块与技术标准',
+      '负责智能体与公司现有业务系统的数据接口对接，设计数据流转方案',
+      '策划智能体应用的推广策略，针对不同业务部门制定培训计划',
+      '持续跟踪智能体应用效果，收集用户反馈并迭代优化产品功能'
+    ],
+    reqs: [
+      '本科及以上学历，计算机、电子信息或相关专业背景',
+      '3年以上AI产品经理经验，熟悉智能体平台架构设计',
+      '了解AI技术栈（如大模型、多智能体系统），能结合业务场景提出可落地的AI产品解决方案',
+      '具备跨部门协作能力，能推动产品从需求到落地的全流程管理'
+    ],
+    companyInfo: '宁波格上新能源有限公司成立于2011年，专业设计、研发、生产、销售逆变器、太阳能控制器、储能电源的高科技企业，拥有多项专利。'
+  },
+  {
+    id: 'j3',
+    title: '研发AI产品经理',
+    company: '吉利控股集团',
+    salary: '15-35k',
+    location: '宁波·慈溪',
+    experience: '8年+',
+    education: '本科',
+    tags: ['AI Agent', '大模型', '世界500强', '高薪'],
+    match: 92,
+    matchLevel: 'high',
+    hot: true,
+    status: '在招中',
+    activeTime: '6月更新',
+    reason: '世界500强，要求5年以上数字化产品管理经验+3年AI产品经验，你的8年复合背景完全匹配。五险一金+住房补贴+班车。',
+    source: '猎聘',
+    url: 'https://m.liepin.com/job/1978006397.shtml',
+    desc: [
+      '拉动整车研发各个领域的业务，识别高价值AI场景，形成AI产品规划',
+      '负责整车研发领域的AI Agent的产品需求(BRD)、产品设计(PRD)的全生命周期管理',
+      '协同技术、数据、业务等多部门团队，确保产品成功交付并产生商业价值',
+      '将AI技术与汽车研发业务深度融合，驱动创新与效率提升'
+    ],
+    reqs: [
+      '5年以上数字化产品管理经验，至少3年AI/数据产品经验',
+      '有扎实的AI技术能力（如大模型、AIGC），具备丰富的AI Agent开发经验',
+      '精通敏捷开发与产品设计，拥有出色的跨部门沟通和领导力',
+      '计算机、工程、数据科学或相关领域学士及以上学位'
+    ],
+    companyInfo: '浙江吉利控股集团始建于1986年，世界500强，资产总值超5100亿元，员工超12万人。旗下吉利、领克、极氪、沃尔沃等品牌，是全球汽车品牌组合价值排名前十的中国汽车集团。'
+  },
+  {
+    id: 'j4',
+    title: '大模型业务架构师(产品经理)',
+    company: '时空智子',
+    salary: '面议(优厚)',
+    location: '宁波·高新区',
+    experience: '3-5年',
+    education: '硕士',
+    tags: ['大模型', 'GIS', 'AI产品', '高新区'],
+    match: 88,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '3日内活跃',
+    reason: '大模型产品架构设计+Prompt工程+RAG+Fine-tuning，高度匹配你的AI学习方向。高新区创业公司，成长空间大。',
+    source: 'BOSS直聘',
+    url: 'https://www.zhipin.com/job_detail/5d9c33513b0734f903Z83du_FFNR.html',
+    desc: [
+      '负责公司大模型产品研发，以及大模型在业务场景中智能体的设计',
+      '深入理解自然资源行业或时空地理相关业务需求，将业务需求转化为产品方案',
+      '协调技术研发人员完成大模型相关技术栈选型与集成（Prompt工程、RAG、Fine-tuning、模型蒸馏等）',
+      '与客户、高校、技术团队对接，推动技术成果转化'
+    ],
+    reqs: [
+      '硕士学历，3-5年经验',
+      '熟悉大模型产品架构设计、Prompt工程',
+      '具备较强的业务理解和汇报能力',
+      '了解RAG、Fine-tuning等大模型技术'
+    ],
+    companyInfo: '时空智子2019年成立于宁波高新区，主要从事以时空大数据驱动的行业应用与技术服务，与国内重点院校联合组建了10余名博士参与的专家团队。'
+  },
+  {
+    id: 'j5',
+    title: 'AI产品经理',
+    company: '宁波神算人工智能科技',
+    salary: '1.4-1.5万',
+    location: '宁波·鄞州区',
+    experience: '1-3年',
+    education: '本科',
+    tags: ['AI产品', 'PRD', 'Axure', '鄞州'],
+    match: 90,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '今日活跃',
+    reason: 'AI创业公司，1-3年经验门槛低。要求PRD+Axure+AI技术理解，你的产品设计+产品经理经验完全覆盖。今日活跃，回复快。',
+    source: '智联招聘',
+    url: 'https://m.zhaopin.com/jobs/CCL1506909100J40820286113.htm',
+    desc: [
+      '探索用户需求，绘制AI产品蓝图',
+      '与技术团队合作，推动AI产品开发落地',
+      '不断优化产品体验，让用户爱上AI产品',
+      '洞察市场变幻，调整产品方向，驶向成功彼岸'
+    ],
+    reqs: [
+      '本科及以上学历，对AI领域有浓厚兴趣',
+      '1-3年AI产品经理经验（优秀新手也可考虑）',
+      '熟练掌握PRD、Axure等产品工具',
+      '对AI技术有一定了解，能与技术团队愉快合作',
+      '勇于挑战，善于沟通，热爱团队协作'
+    ],
+    companyInfo: '宁波神算人工智能科技有限公司，专注于人工智能领域，20-99人规模，位于鄞州区江澄北路479号。'
+  },
+  {
+    id: 'j6',
+    title: '产品经理(AI Agent)',
+    company: '宁波高山数智文化科技',
+    salary: '2.5-4.5万',
+    location: '宁波·鄞州',
+    experience: '3-5年',
+    education: '本科',
+    tags: ['AI Agent', '大模型', 'Coze/Dify', '高薪'],
+    match: 93,
+    matchLevel: 'high',
+    hot: true,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: 'AI智能体搭建+Coze/Dify平台，完美匹配你的AI学习路径！要求懂Python+大模型，与你的技术背景高度契合。',
+    source: '猎聘',
+    url: 'https://www.liepin.com/job/1982197067.shtml',
+    desc: [
+      '负责AI智能体产品的规划、设计和落地',
+      '使用Coze/Dify等平台搭建AI Agent应用',
+      '结合大模型能力设计智能体交互流程',
+      '推动AI产品在业务场景中的有效落地'
+    ],
+    reqs: [
+      '本科及以上学历，3-5年产品经理经验',
+      '了解Python编程语言',
+      '熟悉大模型和AI Agent相关技术',
+      '有Coze/Dify等AI应用搭建平台使用经验',
+      '能有效找到AI与业务最佳结合点'
+    ],
+    companyInfo: '宁波高山数智文化科技，专注于AI智能体和数字化产品方向，鄞州区。'
+  },
+  {
+    id: 'j7',
+    title: 'AI产品经理',
+    company: '宁波兴业盛泰集团',
+    salary: '1.5-2万',
+    location: '宁波·慈溪',
+    experience: '3-5年',
+    education: '大专',
+    tags: ['AI产品', '上市公司', '港股', '慈溪'],
+    match: 87,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: '港股上市公司，大专即可投递。要求懂AI技术+大模型+智能体，有AI落地经验。你的复合背景+AI学习路径高度匹配。',
+    source: '智联招聘',
+    url: 'https://www.zhaopin.com/jobdetail/CC476549110J40833164905.htm',
+    desc: [
+      '调研行业趋势与公司内部业务需求，识别高价值AI应用场景',
+      '负责AI产品功能规划、版本路线图设计，输出PRD及原型设计',
+      '负责产品测试、上线及运营流程，协调资源、管理优先级',
+      '主导业务部门AI应用的技术支持与培训',
+      '总结产品方法论与行业解决方案，沉淀可复用的产品框架'
+    ],
+    reqs: [
+      '大专及以上学历，3-5年经验',
+      '了解软件工程和AI技术（大模型/智能体等）',
+      '有AI成功落地经验',
+      '能有效找到AI与业务最佳结合点',
+      '优秀的跨团队沟通与协作能力'
+    ],
+    companyInfo: '宁波兴业盛泰集团，港股上市（HK00505），1000-9999人，中国高精度铜合金板带行业领先制造商，成立于1985年，获国家级企业技术中心认证。'
+  },
+  {
+    id: 'j8',
+    title: '产品经理(跨境电商方向)',
+    company: '宁波中景国际货运代理',
+    salary: '1.5-2.5万·13薪',
+    location: '宁波',
+    experience: '5年+',
+    education: '大专',
+    tags: ['跨境电商', 'B2B', '供应链', '13薪'],
+    match: 88,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: '跨境电商+供应链+B2B，你的电商商城和小程序经验高度匹配。5年经验你完全满足，13薪待遇好。',
+    source: '51job',
+    url: 'https://jobs.51job.com/ningbo/170451170.html?t=0_0',
+    desc: [
+      '负责核心产品线（跨境物流/电商方向）的全生命周期管理',
+      '深入理解跨境B2B业务底层逻辑与法规，负责需求调研、竞品分析',
+      '输出高质量的产品原型(PRD)及业务流程图',
+      '协调研发、测试、UI等团队，把控项目进度与风险',
+      '建立产品数据指标体系，通过业务数据分析洞察用户痛点'
+    ],
+    reqs: [
+      '大专及以上学历，计算机或物流相关专业优先',
+      '5年以上互联网产品经理经验，必须具备B2B、跨境物流、供应链或跨境电商行业背景',
+      '有货代操作系统/OMS/WMS/海外仓/TMS/ERP等产品经验',
+      '精通Axure、XMind、Visio等产品工具及SQL等数据分析工具',
+      '具备极强的逻辑思维能力，能将复杂业务场景抽象为标准化产品逻辑'
+    ],
+    companyInfo: '宁波中景国际货运代理有限公司成立于2010年，经商务部和交通部备案的专业国际货物运输代理企业，总部位于宁波国华金融中心。'
+  },
+  {
+    id: 'j9',
+    title: '平台产品经理',
+    company: '宁波文创港企业',
+    salary: '面议(优厚)',
+    location: '宁波·江北',
+    experience: '2年+',
+    education: '本科',
+    tags: ['互联网平台', 'AI辅助', '国际贸易', '江北'],
+    match: 85,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: '互联网平台型产品+AI辅助产品设计能力优先，你的技术背景+AI学习方向直接加分。2年经验门槛低。',
+    source: '51job',
+    url: 'https://jobs.51job.com/ningbo-jbq/172143464.html?s=gsxq_zwlb_gsxqlb&t=0_0',
+    desc: [
+      '研究市场和用户需求，分析业务发展趋势，分析竞争对手产品',
+      '完成产品设计，确定产品功能、流程，编写相关需求文档',
+      '全生命周期持续跟进，与各部门保持沟通协调，保证产品实施和运营进度和质量',
+      '分析产品运营数据，不断完善和优化产品，提高用户体验度'
+    ],
+    reqs: [
+      '本科及以上学历，2年以上互联网行业软件产品经理相关经验',
+      '具备出色的市场洞察、竞品分析、用户需求分析能力及数据驱动决策意识',
+      '熟练掌握Axure、墨刀、Xmind等常用原型和流程设计工具',
+      '能够独立编写BRD、PRD，具备优秀的交互体验规划能力',
+      '具备AI辅助产品设计能力者优先'
+    ],
+    companyInfo: '位于宁波文创港，从事国际贸易行业互联网平台产品开发。'
+  },
+  {
+    id: 'j10',
+    title: '产品经理(双休·电商)',
+    company: '宁波心想科技',
+    salary: '10-15K',
+    location: '宁波',
+    experience: '3-5年',
+    education: '本科',
+    tags: ['双休', '五险一金', '电子商务', 'C端产品'],
+    match: 82,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '今日活跃',
+    reason: 'C端电商产品+双休+五险一金，今日活跃回复快。你的电商产品经验完全匹配。3年经验你远超满足。',
+    source: 'BOSS直聘',
+    url: 'https://www.zhipin.com/job_detail/f7d86d78132a674703N429-4GVNX.html',
+    desc: [
+      '对负责的品类进行产品规划与定义，独立完成各类产品文档和宣贯工作',
+      '持续进行深度市场调研以了解客户的需求和痛点',
+      '对顾客画像和行为及需求分析，进行产品规划、概念定义、功能与体验设计',
+      '负责与产品开发团队沟通明确需求，确保产品按照规划设计与实现',
+      '追踪产品整个生命周期，关注用户体验与反馈，持续优化产品体验与性能'
+    ],
+    reqs: [
+      '本科及以上学历，3年以上相关行业经验',
+      '思维活跃，学习能力强，关注新产品和新技术发展趋势',
+      '熟练使用Excel、PPT、Visio等办公软件，具备数据分析能力',
+      '善于沟通，抗压能力强，具备高度责任心和执行力'
+    ],
+    companyInfo: '宁波心想科技有限公司，20-99人规模，电子商务行业，五险一金+保底工资+全勤奖+零食下午茶+团建聚餐+节日福利。'
+  },
+  {
+    id: 'j11',
+    title: '跨境电商产品经理',
+    company: '遨森电子商务',
+    salary: '25-35k·13薪',
+    location: '宁波·镇海区',
+    experience: '5年+',
+    education: '本科',
+    tags: ['跨境电商', '头部企业', '13薪', '镇海'],
+    match: 85,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: '跨境出口电商头部企业，欧美7家海外子公司。你的电商产品经验+项目管理能力高度匹配。13薪+五险一金。',
+    source: '猎聘',
+    url: 'https://www.liepin.com/job/1951022057.shtml',
+    desc: [
+      '目标市场调研与分析、产品战略规划、产品开发规划',
+      '开拓新品类与大供应商开发、打造爆款',
+      '产品全生命周期管理，从0到1及1到N的产品落地',
+      '跨部门协调推进产品上线和市场推广'
+    ],
+    reqs: [
+      '统招本科以上学历，5年以上经验',
+      '4年开发、采购等相关经验，2年产品经理（或管理）经验',
+      '有亚马逊、ebay等平台产品开发经验更佳',
+      '具备产品研发理论基础，富有研发精神与创新意识',
+      '项目管理能力强，成本控制能力强'
+    ],
+    companyInfo: '遨森电子商务股份有限公司，跨境出口电商头部企业，成立于2013年，在美、加、英、德、法、意、西等7国有子公司，自建近40万㎡海外仓库，全球员工超1000人。'
+  },
+  {
+    id: 'j12',
+    title: '产品经理(AI产品规划)',
+    company: '宁波华讯智慧城市',
+    salary: '8-10K',
+    location: '宁波·鄞州区',
+    experience: '经验不限',
+    education: '不限',
+    tags: ['AI产品', '智慧城市', '鄞州', '门槛低'],
+    match: 80,
+    matchLevel: 'high',
+    hot: false,
+    status: '在招中',
+    activeTime: '近日活跃',
+    reason: 'AI产品整体规划+AI场景落地+智慧城市方向，经验不限门槛低。你的AI学习路径+产品经验远超要求。',
+    source: '宁波人才网',
+    url: 'https://nb.hainarc.com/mobile/recruit/11099.html',
+    desc: [
+      '负责AI产品整体规划、阶段目标、产品设计和推进实现',
+      '参与AI解决方案的产品策略设计和效果评估',
+      '积极推进AI在智能化领域的场景落地',
+      '负责行业市场分析、用户需求调研和竞品分析工作',
+      '产品上线后，用丰富的交互场景推动产品创新',
+      '负责产品宣导、推广、培训等工作'
+    ],
+    reqs: [
+      '有相关工作经验',
+      '有良好的跨部门沟通、协调及问题解决能力',
+      '对AI和智慧城市方向有热情'
+    ],
+    companyInfo: '宁波华讯智慧城市建设有限公司，位于鄞州区翔云北路99号智慧园二期7号楼。'
+  },
+];
+
+// Learning path - 10周压缩版（在职学习）
+const learningPath = [
+  {
+    phase: 1,
+    title: '第1-2周：AI认知启蒙',
+    subtitle: '目标：建立AI思维，能用Prompt产出高质量产品文档',
+    badge: '进行中',
+    badgeClass: 'active',
+    time: '36h',
+    desc: '每晚2h理论+周末4h实践。碎片时间看AI资讯，午休听AI播客。',
+    items: [
+      { text: '吴恩达《AI For Everyone》(B站中文版·免费全集)', time: '8h', done: false, link: 'https://www.bilibili.com/video/BV1cA1EBPEJb/', cat: '理论' },
+      { text: 'LLM大模型通俗理解：GPT/Claude/DeepSeek原理差异', time: '4h', done: false, link: 'https://www.bilibili.com/video/BV1MY4y1R7EN/', cat: '理论' },
+      { text: '深度体验AI工具三件套(ChatGPT/Claude/DeepSeek)对比', time: '6h', done: false, cat: '实践' },
+      { text: 'Prompt Engineering入门：角色设定+结构化提问', time: '6h', done: false, link: 'https://www.bilibili.com/video/BV1An5vzoEVm/', cat: '核心技能' },
+      { text: '用AI辅助写一份产品需求文档(PRD)', time: '6h', done: false, cat: '实践' },
+      { text: '阅读《AI产品经理手册》前3章', time: '4h', done: false, cat: '阅读' },
+      { text: '关注AI产品社区(woshipm/即刻AI圈)，收集10个AI产品案例', time: '2h', done: false, cat: '信息摄入' },
+    ]
+  },
+  {
+    phase: 2,
+    title: '第3-4周：Prompt工程深入',
+    subtitle: '目标：掌握AI协作心流，构建个人Prompt武器库',
+    badge: '待开始',
+    badgeClass: 'locked',
+    time: '36h',
+    desc: '前两周打基础，这两周聚焦Prompt能力质变——从"能用"到"好用"。',
+    items: [
+      { text: '进阶Prompt框架：CoT思维链、Few-shot、结构化输出', time: '6h', done: false, link: 'https://www.bilibili.com/video/BV1akpgeeEpG/', cat: '核心技能' },
+      { text: '构建个人Prompt模板库(50+场景)：PRD/竞品分析/用户访谈/数据分析', time: '8h', done: false, cat: '实践' },
+      { text: 'AI辅助竞品分析：用Claude/DeepSeek拆解3个竞品', time: '6h', done: false, cat: '实践' },
+      { text: 'AI产品案例分析：DeepSeek增长策略、Manus Agent设计', time: '6h', done: false, link: 'https://www.bilibili.com/video/BV1UF6qBJEk7/', cat: '案例' },
+      { text: '实现日常AI辅助工作流：产品文档→用AI写→用AI审→用AI改', time: '6h', done: false, cat: '实践' },
+      { text: '总结你的"AI+产品工作方法"，形成自己的SOP', time: '4h', done: false, cat: '产出' },
+    ]
+  },
+  {
+    phase: 3,
+    title: '第5-6周：AI+行业场景',
+    subtitle: '目标：把AI能力嫁接到你熟悉的电商/B端场景，形成差异化竞争力',
+    badge: '待开始',
+    badgeClass: 'locked',
+    time: '36h',
+    desc: '结合你的电商经验和B端产品经验，找准AI应用切入点。',
+    items: [
+      { text: 'AI+电商场景：智能推荐、AI搜索、智能客服原理', time: '8h', done: false, link: 'https://www.bilibili.com/video/BV19ce4zKEDf/', cat: '理论' },
+      { text: 'AI+B端场景：智能审批、风险预警、数据洞察功能设计', time: '6h', done: false, link: 'https://www.bilibili.com/video/BV17YzNBCEvf/', cat: '理论' },
+      { text: '学习AI应用搭建平台：Coze(扣子)/Dify的基础使用', time: '8h', done: false, link: 'https://www.bilibili.com/video/BV19od6YHEEa/', cat: '工具' },
+      { text: '设计一个"AI+你擅长领域"的产品方案（电商推荐/B端智能）', time: '8h', done: false, cat: '产出' },
+      { text: '拆解3个AI电商/企业服务产品完整案例', time: '6h', done: false, cat: '案例' },
+    ]
+  },
+  {
+    phase: 4,
+    title: '第7-8周：实战项目',
+    subtitle: '目标：产出至少1个可演示的AI产品Demo+完整PRD',
+    badge: '待开始',
+    badgeClass: 'locked',
+    time: '36h',
+    desc: '动手为王！这两周集中精力产出面试作品，不用完美，先跑通全流程。',
+    items: [
+      { text: '用Coze/扣子搭建AI产品Demo（智能客服/推荐/数据分析任选）', time: '12h', done: false, link: 'https://www.bilibili.com/video/BV19od6YHEEa/', cat: '实战' },
+      { text: '撰写完整的产品方案文档：市场分析→需求设计→AI技术选型→ROI预估', time: '8h', done: false, cat: '产出' },
+      { text: '设计Demo的产品交互原型（发挥你的UI/交互优势）', time: '6h', done: false, cat: '设计' },
+      { text: '录制3分钟产品Demo演示视频（面试必备）', time: '4h', done: false, cat: '产出' },
+      { text: '整理AI产品作品集：学习历程→Demo→PRD→思考复盘', time: '6h', done: false, cat: '整理' },
+    ]
+  },
+  {
+    phase: 5,
+    title: '第9-10周：求职冲刺',
+    subtitle: '目标：拿到AI产品经理面试offer',
+    badge: '待开始',
+    badgeClass: 'locked',
+    time: '36h',
+    desc: '最后两周集中投递+面试准备，用作品说话。',
+    items: [
+      { text: '简历AI化改造：突出AI学习经历+AI产品Demo+AI辅助工作流', time: '4h', done: false, cat: '准备' },
+      { text: '准备"8年产品经验×AI能力"差异化自我介绍（中英文）', time: '4h', done: false, cat: '准备' },
+      { text: 'AI产品经理面试题库：刷50道高频面试题', time: '8h', done: false, link: 'https://www.bilibili.com/video/BV1XNd3YeEbf/', cat: '准备' },
+      { text: '模拟面试3次：用AI模拟面试官/找朋友对练', time: '6h', done: false, cat: '实战' },
+      { text: '定向投递8-15家目标公司（重点：宁波渠成AI产品经理）', time: '6h', done: false, cat: '行动' },
+      { text: '10周学习复盘总结：输出一篇"产品经理转型AI"文章', time: '4h', done: false, cat: '复盘' },
+      { text: '入职AI产品经理或拿到AI相关产品岗位offer', time: '4h', done: false, cat: '里程碑' },
+    ]
+  }
+];
+
+// AI Tools
+const aiTools = [
+  { icon: '🤖', name: 'ChatGPT', desc: '通用AI助手' },
+  { icon: '🧠', name: 'Claude', desc: '长文本分析' },
+  { icon: '🔮', name: 'DeepSeek', desc: '国产大模型' },
+  { icon: '🎨', name: 'Midjourney', desc: 'AI生图' },
+  { icon: '📝', name: 'Coze(扣子)', desc: 'AI应用搭建' },
+  { icon: '📊', name: 'Gamma', desc: 'AI生成PPT' },
+];
+
+// Resources
+const resources = [
+  { name: '吴恩达《AI For Everyone》', desc: 'B站中文版全集，免费观看，AI入门首选', url: 'https://www.bilibili.com/video/BV1cA1EBPEJb/' },
+  { name: '人人都是产品经理 - AI频道', desc: 'AI产品经理最新文章和案例', url: 'https://www.woshipm.com' },
+  { name: 'HuggingFace 实战教程', desc: 'B站免费课程：手把手带你实战Transformers', url: 'https://www.bilibili.com/video/BV1ma4y1g791/' },
+  { name: '多邻国 Duolingo', desc: '每日英语学习打卡', url: 'https://www.duolingo.com' },
+  { name: 'Fast.ai 深度学习实战', desc: 'B站中英字幕版，面向程序员的实践课程', url: 'https://www.bilibili.com/video/BV16K4y1Y7mw/' },
+  { name: 'Dify 实战教程', desc: 'B站最新最全Dify入门到精通，20+企业级实战', url: 'https://www.bilibili.com/video/BV1crgDz9ESm/' },
+  { name: '宁波人才网', desc: '宁波本地招聘信息', url: 'https://www.nbrc.com.cn' },
+];
+
+// Daily tips
+const tips = [
+  '10周在职学习：每周18小时(工作日每晚2h+周末每天4h)，碎片时间消化理论，专注时间做实践。',
+  '第1-2周重点：完成吴恩达AI课程+深度体验三大AI工具(DeepSeek/ChatGPT/Claude)，建立AI思维。',
+  'Prompt是你最核心的武器。每天用AI优化一个工作流程，从PRD撰写开始练手。',
+  '你有技术背景+产品设计+产品经理三重经验，这是传统PM不具备的AI转型优势。',
+  '10周后目标是拿到AI产品经理面试机会。宁波渠成集团AI产品经理(2.5-4.5万)值得投递。',
+  '第7-8周要产出AI产品Demo和完整PRD。从现在开始收集灵感，想想做什么方向。',
+  '你的B端产品经验结合AI，是当前最热门的企业AI赛道。',
+  '8年经验不是负担是底气。AI时代需要懂业务、会产品、能落地的复合型人才——你全都有。',
+];
+
+// ===== Fitness Data =====
+const exercises = [
+  {
+    id: 'e1', name: '仰卧举腿', target: '下腹肌', icon: '🏋️',
+    sets: '3组', reps: '每组12-15次', duration: '约8分钟', timerSec: 480,
+    video: 'https://www.bilibili.com/video/BV1nJ4m1e7bj/',
+    tip: '腰部始终贴紧地面，用腹部力量控制腿部起落，不要用惯性猛摆。双腿缓慢下放时腹肌持续发力。',
+    thinTip: '瘦人核心力量可能偏弱，初期可屈膝做降低难度。下落时越慢越好，离心收缩对肌肉增长最有效。'
+  },
+  {
+    id: 'e2', name: '静态平板支撑', target: '核心稳定性', icon: '🧘',
+    sets: '3组', reps: '每组30-60秒', duration: '约6分钟', timerSec: 360,
+    video: 'https://www.bilibili.com/video/BV1Pq4y117uA/',
+    tip: '身体从头到脚保持一条直线，核心收紧，臀部不要塌也不要撅。手肘在肩膀正下方，眼睛看地面。',
+    thinTip: '瘦人核心耐力可能不足，从20秒起步，每周增加5-10秒。不要追求一次撑很久，质量比时长重要。'
+  },
+  {
+    id: 'e3', name: '站蹲式抗阻旋转', target: '核心抗旋能力', icon: '🔄',
+    sets: '3组', reps: '每侧12-15次', duration: '约8分钟', timerSec: 480,
+    video: 'https://www.bilibili.com/video/BV1J1zAY7EZX/',
+    tip: '弹力带固定在体侧胸高位置，双脚与肩同宽，半蹲姿势保持核心收紧。双手握带从胸前向前推出至手臂伸直，抵抗弹力带把你拉向一侧的旋转力。2秒推出、顶峰停留1秒、2秒收回。',
+    thinTip: '膝盖微屈的半蹲站位可以更好地稳定下盘，集中感受核心发力。瘦人核心力量可能偏弱，初期可离锚点近一些减小阻力，适应后再逐步增加距离。'
+  },
+  {
+    id: 'e4', name: '小飞燕', target: '腰背肌', icon: '🦅',
+    sets: '3组', reps: '每组15-20次', duration: '约5分钟', timerSec: 300,
+    video: 'https://www.bilibili.com/video/BV1uX4y1j7bW/',
+    tip: '俯卧，同时抬起上半身和双腿，像燕子飞。感受下背部发力，不要用爆发力猛抬，控制2秒抬起2秒放下。',
+    thinTip: '瘦人腰背肌肉量少，容易腰酸。小飞燕能强化竖脊肌改善体态。注意不要过度仰头，颈椎保持自然。'
+  },
+  {
+    id: 'e5', name: '坐姿抬腿', target: '下腹肌', icon: '🪑',
+    sets: '3组', reps: '每侧15-20次', duration: '约8分钟', timerSec: 480,
+    video: 'https://www.bilibili.com/video/BV1rJ4m1G7fK/',
+    tip: '坐在椅子边缘，双手扶椅面，身体微微后仰。交替抬腿或双腿同时抬起，核心收紧控制节奏。',
+    thinTip: '相比仰卧举腿更友好，对腰椎压力小。可在办公室午休时加练一组。重点是感受下腹部发力而非大腿代偿。'
+  },
+  {
+    id: 'e6', name: '蚌式抬腿', target: '臀中肌', icon: '🦪',
+    sets: '3组', reps: '每侧15-20次', duration: '约8分钟', timerSec: 480,
+    video: 'https://www.bilibili.com/video/BV1Yi4y157rs/',
+    tip: '侧卧屈膝，双脚并拢，像蚌壳一样打开上方膝盖。骨盆不要前后晃动，只用臀部发力打开。',
+    thinTip: '臀中肌薄弱会导致走路不稳、膝盖内扣。瘦人强化臀中肌能让臀部线条更饱满，穿裤子也更好看。'
+  },
+  {
+    id: 'e7', name: '侧卧抬腿', target: '臀中肌/大腿外侧', icon: '🦵',
+    sets: '3组', reps: '每侧15-20次', duration: '约8分钟', timerSec: 480,
+    video: 'https://www.bilibili.com/video/BV1e4411S7Ni/',
+    tip: '侧卧，下方腿微屈保持稳定，上方腿伸直向上抬起约45度。身体保持一条直线，不要翻髋。',
+    thinTip: '配合蚌式抬腿一起练，全面激活臀中肌。瘦人臀腿力量弱，这两个动作是安全高效的入门选择。'
+  },
+  {
+    id: 'e8', name: '静态臀桥', target: '臀大肌/核心', icon: '🌉',
+    sets: '3组', reps: '每组30-60秒', duration: '约6分钟', timerSec: 360,
+    video: 'https://www.bilibili.com/video/BV12Q4y1D7Ma/',
+    tip: '仰卧屈膝，双脚平放，臀部发力抬起至身体成一条直线。顶峰收缩2-3秒，感受臀部而非腰部发力。',
+    thinTip: '这是瘦人增肌的黄金动作！臀大肌是人体最大的肌肉群，激活它能刺激全身合成代谢激素。每次顶峰多停留1-2秒。'
+  },
+  {
+    id: 'e9', name: '站姿训练', target: '综合/下肢稳定性', icon: '🧍',
+    sets: '3组', reps: '每侧10-12次', duration: '约8分钟', timerSec: 480,
+    video: 'https://www.bilibili.com/video/BV1hTWBzvEXn/',
+    tip: '包括单腿站立、站姿髋外展、迷你深蹲等。保持核心收紧、背部挺直，动作缓慢可控。',
+    thinTip: '站姿训练提升下肢稳定性和本体感觉，为后续更大强度训练打基础。瘦人关节稳定性通常偏弱，这个训练非常必要。'
+  }
+];
+
+// Weekly plan: 3-day rotation + rest
+const weeklyPlan = {
+  dayA: { name: 'Day A', label: '核心+腹部', exercises: ['e2','e1','e5','e4'], duration: '约27分钟', focus: '核心稳定+腹肌' },
+  dayB: { name: 'Day B', label: '臀腿', exercises: ['e6','e7','e8','e9'], duration: '约30分钟', focus: '臀腿力量' },
+  dayC: { name: 'Day C', label: '核心抗旋+综合', exercises: ['e3','e8','e2','e4'], duration: '约25分钟', focus: '核心抗旋+全身' },
+  dayD: { name: '休息日', label: '休息恢复', exercises: [], duration: '0', focus: '让肌肉生长' }
+};
+
+const dailyPlan = [weeklyPlan.dayA, weeklyPlan.dayB, weeklyPlan.dayC, weeklyPlan.dayD];
+
+// Get today's workout index (0-3)
+function getTodayWorkoutIdx() {
+  const start = new Date(new Date().getFullYear(), 0, 0);
+  const diff = new Date() - start;
+  const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+  return dayOfYear % 4;
+}
+
+// Get yesterday's date string
+function getYesterdayStr() {
+  const d = new Date(); d.setDate(d.getDate() - 1);
+  return d.toISOString().split('T')[0];
+}
+
+// Get workout completion state
+function getWorkoutState() {
+  const saved = localStorage.getItem('yaoyao_workout');
+  if (saved) {
+    try { return JSON.parse(saved); } catch(e) {}
+  }
+  return {};
+}
+
+function saveWorkoutState(ws) {
+  localStorage.setItem('yaoyao_workout', JSON.stringify(ws));
+  showSaveIndicator();
+}
+
+// ===== State Management =====
+function getState() {
+  const saved = localStorage.getItem('yaoyao_workbench');
+  if (saved) {
+    try { return JSON.parse(saved); } catch(e) {}
+  }
+  return {
+    tasks: {},
+    appliedJobs: [],
+    learningProgress: {},
+    streak: [],
+    lastActiveDate: null,
+    tipIndex: 0,
+  };
+}
+
+function saveState(state) {
+  localStorage.setItem('yaoyao_workbench', JSON.stringify(state));
+  showSaveIndicator();
+}
+
+let state = getState();
+
+// Initialize today's tasks if not exists
+if (!state.tasks[today]) {
+  state.tasks[today] = {};
+  defaultTasks.forEach(t => state.tasks[today][t.id] = false);
+  saveState(state);
+}
+
+// ===== Rendering =====
+
+// Date and greeting
+function updateHeader() {
+  const now = new Date();
+  const hour = now.getHours();
+  let greeting = '晚上好';
+  if (hour < 6) greeting = '凌晨好';
+  else if (hour < 12) greeting = '上午好';
+  else if (hour < 14) greeting = '中午好';
+  else if (hour < 18) greeting = '下午好';
+  
+  document.getElementById('greeting').textContent = greeting;
+  
+  const days = ['日', '一', '二', '三', '四', '五', '六'];
+  const dateStr = `${now.getMonth()+1}月${now.getDate()}日 周${days[now.getDay()]}`;
+  document.getElementById('todayDate').textContent = dateStr;
+  
+  // Daily tip
+  const tipIdx = now.getDate() % tips.length;
+  document.getElementById('dailyTip').textContent = tips[tipIdx];
+}
+
+// Render tasks
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  const todayTasks = state.tasks[today] || {};
+  let completed = 0;
+  
+  list.innerHTML = defaultTasks.map(task => {
+    const isDone = todayTasks[task.id];
+    if (isDone) completed++;
+    return `
+      <div class="task-card ${isDone ? 'completed' : ''}" data-task-id="${task.id}">
+        <div class="task-checkbox">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="task-body">
+          <div class="task-name">${task.name}</div>
+          <div class="task-desc">${task.desc}</div>
+          <div class="task-meta">
+            <span class="task-badge badge-${task.badge}">${task.badgeText}</span>
+            <span class="task-time">⏱ ${task.time}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  // Update count
+  document.getElementById('taskCount').textContent = `${completed}/${defaultTasks.length}`;
+  
+  // Update progress ring
+  const percent = Math.round((completed / defaultTasks.length) * 100);
+  const circumference = 150.8;
+  const offset = circumference - (percent / 100) * circumference;
+  document.getElementById('taskRing').style.strokeDashoffset = offset;
+  document.getElementById('taskPercent').textContent = percent + '%';
+  
+  // Check if all done for streak
+  if (completed === defaultTasks.length) {
+    if (!state.streak.includes(today)) {
+      state.streak.push(today);
+      saveState(state);
+      showToast('🎉 今日任务全部完成！连续打卡+1天');
+      renderStreak();
+    }
+  }
+  
+  // Bind click events
+  document.querySelectorAll('.task-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const taskId = card.dataset.taskId;
+      if (!state.tasks[today]) state.tasks[today] = {};
+      state.tasks[today][taskId] = !state.tasks[today][taskId];
+      saveState(state);
+      renderTasks();
+      
+      if (state.tasks[today][taskId]) {
+        showToast('✅ 任务完成！继续保持');
+      }
+    });
+  });
+}
+
+// Render English words
+function renderEnglishWords() {
+  const container = document.getElementById('englishWords');
+  // Show 5 random words each day
+  const dayIdx = new Date().getDate();
+  const startIdx = (dayIdx * 5) % englishWords.length;
+  const words = [];
+  for (let i = 0; i < 5; i++) {
+    words.push(englishWords[(startIdx + i) % englishWords.length]);
+  }
+  container.innerHTML = words.map(w => `<span class="english-word">${w}</span>`).join('');
+}
+
+// Render streak
+function renderStreak() {
+  const container = document.getElementById('streakDisplay');
+  const today = new Date();
+  const days = [];
+  
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const dateStr = d.toISOString().split('T')[0];
+    const isToday = i === 0;
+    const isDone = state.streak.includes(dateStr);
+    
+    days.push(`
+      <div class="streak-dot ${isDone ? 'done' : (isToday ? 'today' : 'undone')}">
+        ${d.getDate()}
+      </div>
+    `);
+  }
+  
+  container.innerHTML = days.join('');
+  
+  // Count consecutive streak
+  let streakCount = 0;
+  for (let i = state.streak.length - 1; i >= 0; i--) {
+    const date = new Date(state.streak[i]);
+    const expected = new Date();
+    expected.setDate(expected.getDate() - streakCount);
+    if (date.toISOString().split('T')[0] === expected.toISOString().split('T')[0]) {
+      streakCount++;
+    } else {
+      break;
+    }
+  }
+  document.getElementById('streakCount').textContent = streakCount + '天';
+}
+
+// Render jobs
+function renderJobs() {
+  const list = document.getElementById('jobList');
+  list.innerHTML = jobs.map(job => {
+    const isApplied = state.appliedJobs.includes(job.id);
+    const matchColor = job.matchLevel === 'high' ? '#00B894' : '#FDCB6E';
+    return `
+      <div class="job-card ${job.hot ? 'hot' : ''} ${job.matchLevel === 'high' ? 'match-high' : ''}">
+        <div class="job-header">
+          <div>
+            <div class="job-title">${job.title} ${job.hot ? '🔥' : ''}</div>
+            <div class="job-company">${job.company} <span class="job-source-badge" style="background:#F0F0F3; color:#666;">${job.source}</span></div>
+          </div>
+          <div class="job-salary">${job.salary}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; margin:6px 0;">
+          <span style="font-size:11px; padding:2px 8px; border-radius:20px; background:#E8F5E9; color:#2E7D32; font-weight:600;">● ${job.status || '在招中'}</span>
+          <span style="font-size:11px; color:#999;">${job.activeTime || '近日活跃'}</span>
+        </div>
+        <div class="job-tags">
+          <span class="job-tag">📍 ${job.location}</span>
+          <span class="job-tag">💼 ${job.experience}</span>
+          <span class="job-tag">🎓 ${job.education}</span>
+        </div>
+        <div class="job-match">
+          <div class="match-bar">
+            <div class="match-fill" style="width:${job.match}%; background:${matchColor};"></div>
+          </div>
+          <span class="match-text" style="color:${matchColor};">匹配度 ${job.match}%</span>
+        </div>
+        <div class="job-reason">💡 ${job.reason}</div>
+        <div class="job-actions">
+          <button class="job-btn ${isApplied ? 'applied' : 'job-btn-primary'}" data-job-id="${job.id}" data-action="apply">
+            ${isApplied ? '✅ 已投递' : '标记投递'}
+          </button>
+          <button class="job-btn job-btn-outline" data-job-id="${job.id}" data-action="detail" style="display:flex; align-items:center; justify-content:center; gap:4px;">
+            查看详情
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  // Update counts
+  document.getElementById('appliedCount').textContent = state.appliedJobs.length;
+  
+  // Bind events
+  document.querySelectorAll('.job-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const jobId = btn.dataset.jobId;
+      const action = btn.dataset.action;
+      const job = jobs.find(j => j.id === jobId);
+      
+      if (action === 'apply') {
+        if (state.appliedJobs.includes(jobId)) {
+          state.appliedJobs = state.appliedJobs.filter(id => id !== jobId);
+          showToast('已取消标记');
+        } else {
+          state.appliedJobs.push(jobId);
+          showToast(`🎉 已标记投递：${job.title} - ${job.company}`);
+        }
+        saveState(state);
+        renderJobs();
+      } else if (action === 'detail') {
+        openJobModal(job);
+      }
+    });
+  });
+}
+
+// ===== Job Detail Modal =====
+function openJobModal(job) {
+  const overlay = document.getElementById('jobModalOverlay');
+  const body = document.getElementById('jobModalBody');
+  const matchColor = job.matchLevel === 'high' ? '#00B894' : '#FDCB6E';
+  const isApplied = state.appliedJobs.includes(job.id);
+
+  const descList = (job.desc || []).map(d => `<li>${d}</li>`).join('');
+  const reqsList = (job.reqs || []).map(r => `<li>${r}</li>`).join('');
+  const tagsHTML = (job.tags || []).map(t => `<span class="jm-tag">${t}</span>`).join('');
+
+  body.innerHTML = `
+    <div class="jm-hero">
+      <div class="jm-title">${job.title} ${job.hot ? '🔥' : ''}</div>
+      <div class="jm-company-row">
+        ${job.company} · <span style="opacity:0.7;">${job.source}</span>
+      </div>
+      <div class="jm-salary">${job.salary}</div>
+      <div class="jm-status-row">
+        <span class="jm-status-badge active">● ${job.status || '在招中'}</span>
+        <span class="jm-status-badge">${job.activeTime || '近日活跃'}</span>
+        <span class="jm-status-badge">📍 ${job.location}</span>
+        <span class="jm-status-badge">💼 ${job.experience}</span>
+        <span class="jm-status-badge">🎓 ${job.education}</span>
+      </div>
+    </div>
+
+    <div class="jm-section">
+      <div class="jm-section-title">📊 匹配度分析</div>
+      <div class="jm-match-row">
+        <div class="jm-match-bar">
+          <div class="jm-match-fill" style="width:${job.match}%; background:${matchColor};"></div>
+        </div>
+        <span class="jm-match-text" style="color:${matchColor};">${job.match}%</span>
+      </div>
+      <div class="jm-reason">💡 ${job.reason}</div>
+      <div class="jm-tags">${tagsHTML}</div>
+    </div>
+
+    ${descList ? `
+    <div class="jm-section">
+      <div class="jm-section-title">📋 岗位职责</div>
+      <ul class="jm-list">${descList}</ul>
+    </div>
+    ` : ''}
+
+    ${reqsList ? `
+    <div class="jm-section">
+      <div class="jm-section-title">✅ 任职要求</div>
+      <ul class="jm-list">${reqsList}</ul>
+    </div>
+    ` : ''}
+
+    ${job.companyInfo ? `
+    <div class="jm-section">
+      <div class="jm-section-title">🏢 公司介绍</div>
+      <div class="jm-company-desc">${job.companyInfo}</div>
+    </div>
+    ` : ''}
+
+    <div style="height:16px;"></div>
+  `;
+
+  // Set up apply bar
+  const applyBar = document.createElement('div');
+  applyBar.className = 'jm-apply-bar';
+  applyBar.innerHTML = `
+    <button class="jm-apply-btn secondary" id="jmMarkBtn">
+      ${isApplied ? '✅ 已投递' : '标记投递'}
+    </button>
+    <a class="jm-apply-btn primary" href="${job.url}" target="_blank" rel="noopener" style="text-decoration:none;">
+      前往${job.source}投递
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  `;
+  
+  // Remove old apply bar if exists
+  const oldBar = document.querySelector('.jm-apply-bar');
+  if (oldBar) oldBar.remove();
+  document.body.appendChild(applyBar);
+
+  // Mark/unmark handler
+  document.getElementById('jmMarkBtn').addEventListener('click', () => {
+    if (state.appliedJobs.includes(job.id)) {
+      state.appliedJobs = state.appliedJobs.filter(id => id !== job.id);
+      showToast('已取消标记');
+    } else {
+      state.appliedJobs.push(job.id);
+      showToast(`🎉 已标记投递：${job.title}`);
+    }
+    saveState(state);
+    closeJobModal();
+    renderJobs();
+  });
+
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeJobModal() {
+  const overlay = document.getElementById('jobModalOverlay');
+  overlay.classList.remove('show');
+  document.body.style.overflow = '';
+  const bar = document.querySelector('.jm-apply-bar');
+  if (bar) bar.remove();
+}
+
+document.getElementById('jobModalClose').addEventListener('click', closeJobModal);
+document.getElementById('jobModalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeJobModal();
+});
+
+// Render learning path
+function renderLearningPath() {
+  const container = document.getElementById('learningPath');
+  container.innerHTML = learningPath.map(phase => {
+    // Group items by category
+    const cats = {};
+    phase.items.forEach(item => {
+      const cat = item.cat || '其他';
+      if (!cats[cat]) cats[cat] = [];
+      cats[cat].push(item);
+    });
+    
+    let itemsHTML = '';
+    for (const [cat, items] of Object.entries(cats)) {
+      itemsHTML += `<div class="phase-subtitle">▸ ${cat}</div>`;
+      itemsHTML += items.map(item => `
+        <div class="phase-item ${item.done ? 'done' : ''}">
+          <div class="phase-item-dot"></div>
+          <div style="flex:1;min-width:0;">
+            <span>${item.text}</span>
+            ${item.link ? `<br><a class="phase-item-link" href="${item.link}" target="_blank">前往学习 →</a>` : ''}
+          </div>
+          <span class="time-tag">${item.time}</span>
+        </div>
+      `).join('');
+    }
+    
+    return `
+      <div class="phase-card phase-${phase.phase}">
+        <div class="phase-header">
+          <div class="phase-title">${phase.title}</div>
+          <span class="phase-time">⏱ ${phase.time}</span>
+          <span class="phase-badge ${phase.badgeClass}">${phase.badge}</span>
+        </div>
+        <div class="phase-desc">${phase.desc}</div>
+        <div class="phase-subtitle">${phase.subtitle}</div>
+        <div class="phase-items">${itemsHTML}</div>
+      </div>
+    `;
+  }).join('');
+  
+  // Bind click to toggle done
+  container.querySelectorAll('.phase-item').forEach((item, idx) => {
+    let phaseIdx = 0, itemIdx = 0, count = 0;
+    for (let p = 0; p < learningPath.length; p++) {
+      for (let i = 0; i < learningPath[p].items.length; i++) {
+        if (count === idx) { phaseIdx = p; itemIdx = i; break; }
+        count++;
+      }
+    }
+    item.addEventListener('click', () => {
+      learningPath[phaseIdx].items[itemIdx].done = !learningPath[phaseIdx].items[itemIdx].done;
+      
+      // Update AI progress ring
+      const allItems = learningPath.flatMap(p => p.items);
+      const doneCount = allItems.filter(i => i.done).length;
+      const aiPercent = Math.round((doneCount / allItems.length) * 100);
+      const circumference = 150.8;
+      const offset = circumference - (aiPercent / 100) * circumference;
+      document.getElementById('aiRing').style.strokeDashoffset = offset;
+      document.getElementById('aiPercent').textContent = aiPercent + '%';
+      
+      // Save to localStorage
+      const savedPath = localStorage.getItem('yaoyao_learning');
+      if (savedPath) {
+        try {
+          const parsed = JSON.parse(savedPath);
+          parsed[phaseIdx].items[itemIdx].done = learningPath[phaseIdx].items[itemIdx].done;
+          localStorage.setItem('yaoyao_learning', JSON.stringify(parsed));
+        } catch(e) {}
+      } else {
+        localStorage.setItem('yaoyao_learning', JSON.stringify(learningPath));
+      }
+      showSaveIndicator();
+      
+      renderLearningPath();
+      showToast(learningPath[phaseIdx].items[itemIdx].done ? '✅ 学习项已完成！' : '已取消完成');
+    });
+  });
+}
+
+// Load learning progress
+function loadLearningProgress() {
+  const saved = localStorage.getItem('yaoyao_learning');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      for (let p = 0; p < parsed.length && p < learningPath.length; p++) {
+        for (let i = 0; i < parsed[p].items.length && i < learningPath[p].items.length; i++) {
+          learningPath[p].items[i].done = parsed[p].items[i].done;
+        }
+      }
+      // Update AI progress
+      const allItems = learningPath.flatMap(p => p.items);
+      const doneCount = allItems.filter(i => i.done).length;
+      const aiPercent = Math.round((doneCount / allItems.length) * 100);
+      const circumference = 150.8;
+      const offset = circumference - (aiPercent / 100) * circumference;
+      document.getElementById('aiRing').style.strokeDashoffset = offset;
+      document.getElementById('aiPercent').textContent = aiPercent + '%';
+    } catch(e) {}
+  }
+}
+
+// Render AI tools
+function renderAITools() {
+  const container = document.getElementById('aiTools');
+  container.innerHTML = aiTools.map(tool => `
+    <div class="ai-tool">
+      <div class="ai-tool-icon">${tool.icon}</div>
+      <div class="ai-tool-name">${tool.name}</div>
+      <div class="ai-tool-desc">${tool.desc}</div>
+    </div>
+  `).join('');
+}
+
+// Render resources
+function renderResources() {
+  const container = document.getElementById('resources');
+  container.innerHTML = resources.map(r => `
+    <div class="tracker-row">
+      <div class="tracker-label">
+        <div>
+          <div style="font-size:14px; font-weight:600;">${r.name}</div>
+          <div style="font-size:11px; color:var(--text-lighter); margin-top:2px;">${r.desc}</div>
+        </div>
+      </div>
+      <a href="${r.url}" target="_blank" style="font-size:12px; color:var(--primary); text-decoration:none; font-weight:600; white-space:nowrap;">前往 →</a>
+    </div>
+  `).join('');
+}
+
+// ===== Navigation =====
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const page = item.dataset.page;
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo(0, 0);
+  });
+});
+
+// ===== Toast =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ===== Save Indicator =====
+function showSaveIndicator() {
+  const ind = document.getElementById('saveIndicator');
+  if (!ind) return;
+  ind.classList.add('show');
+  clearTimeout(ind._timer);
+  ind._timer = setTimeout(() => ind.classList.remove('show'), 1500);
+}
+
+// Enhanced save functions with indicator
+function saveStateWithIndicator(state) {
+  saveState(state);
+  showSaveIndicator();
+}
+function saveWorkoutWithIndicator(ws) {
+  saveWorkoutState(ws);
+  showSaveIndicator();
+}
+function saveLearningWithIndicator() {
+  localStorage.setItem('yaoyao_learning', JSON.stringify(learningPath));
+  showSaveIndicator();
+}
+
+// ===== Data Management =====
+const DATA_KEYS = ['yaoyao_workbench', 'yaoyao_workout', 'yaoyao_learning'];
+
+function getAllData() {
+  const data = {};
+  DATA_KEYS.forEach(k => { data[k] = localStorage.getItem(k); });
+  data._exportTime = new Date().toISOString();
+  data._version = '1.0';
+  return data;
+}
+
+function getDataStats() {
+  const state = getState();
+  const ws = getWorkoutState();
+  const learning = JSON.parse(localStorage.getItem('yaoyao_learning') || '[]');
+  const streakDays = state.streak ? state.streak.length : 0;
+  const learnedItems = learning.flatMap(p => p.items).filter(i => i.done).length;
+  const workoutDays = Object.keys(ws).length;
+  const appliedCount = state.appliedJobs ? state.appliedJobs.length : 0;
+  return { streakDays, learnedItems, workoutDays, appliedCount };
+}
+
+function renderDataStats() {
+  const stats = getDataStats();
+  const container = document.getElementById('dmStats');
+  container.innerHTML = `
+    <div class="dm-stat-item">
+      <div class="dm-stat-num">${stats.streakDays}</div>
+      <div class="dm-stat-label">打卡天数</div>
+    </div>
+    <div class="dm-stat-item">
+      <div class="dm-stat-num">${stats.learnedItems}</div>
+      <div class="dm-stat-label">学习完成</div>
+    </div>
+    <div class="dm-stat-item">
+      <div class="dm-stat-num">${stats.workoutDays}</div>
+      <div class="dm-stat-label">锻炼天数</div>
+    </div>
+    <div class="dm-stat-item">
+      <div class="dm-stat-num">${stats.appliedCount}</div>
+      <div class="dm-stat-label">投递记录</div>
+    </div>
+  `;
+}
+
+function updateDataInfo() {
+  const info = document.getElementById('dmInfo');
+  const lastSaved = localStorage.getItem('yaoyao_lastSaved');
+  let savedStr = '暂无备份记录';
+  if (lastSaved) {
+    const d = new Date(lastSaved);
+    savedStr = `上次备份：${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
+  const dataSize = JSON.stringify(getAllData()).length;
+  const sizeKB = (dataSize / 1024).toFixed(1);
+  info.innerHTML = `${savedStr}<br>数据大小：${sizeKB} KB<br>数据保存在本地浏览器中，换设备请先导出备份`;
+}
+
+function exportData() {
+  const data = getAllData();
+  localStorage.setItem('yaoyao_lastSaved', new Date().toISOString());
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  const fname = `workbench_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('✅ 数据已导出，请妥善保存文件');
+  updateDataInfo();
+}
+
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data._version) { showToast('❌ 文件格式不正确'); return; }
+      let restored = 0;
+      DATA_KEYS.forEach(k => {
+        if (data[k] !== undefined && data[k] !== null) {
+          localStorage.setItem(k, data[k]);
+          restored++;
+        }
+      });
+      showToast(`✅ 已恢复 ${restored} 项数据，正在刷新...`);
+      setTimeout(() => location.reload(), 1500);
+    } catch(err) {
+      showToast('❌ 文件解析失败：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearAllData() {
+  DATA_KEYS.forEach(k => localStorage.removeItem(k));
+  localStorage.removeItem('yaoyao_lastSaved');
+  showToast('✅ 所有数据已清空，正在刷新...');
+  setTimeout(() => location.reload(), 1500);
+}
+
+// Bind data management events
+document.getElementById('dataMgrBtn').addEventListener('click', () => {
+  renderDataStats();
+  updateDataInfo();
+  document.getElementById('dataModalOverlay').classList.add('show');
+});
+document.getElementById('dmClose').addEventListener('click', () => {
+  document.getElementById('dataModalOverlay').classList.remove('show');
+});
+document.getElementById('dataModalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'dataModalOverlay') {
+    document.getElementById('dataModalOverlay').classList.remove('show');
+  }
+});
+document.getElementById('dmExport').addEventListener('click', exportData);
+document.getElementById('dmImport').addEventListener('click', () => {
+  document.getElementById('dmFileInput').click();
+});
+document.getElementById('dmFileInput').addEventListener('change', (e) => {
+  if (e.target.files[0]) importData(e.target.files[0]);
+  e.target.value = '';
+});
+document.getElementById('dmClear').addEventListener('click', () => {
+  if (confirm('确定要清空所有数据吗？此操作不可撤销！\n建议先导出备份。')) {
+    clearAllData();
+  }
+});
+
+// ===== Fitness Rendering =====
+
+// Render weekly plan mini calendar
+function renderWeeklyPlanMini() {
+  const container = document.getElementById('weeklyPlanMini');
+  const todayIdx = getTodayWorkoutIdx();
+  const dayLabels = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  const todayDayOfWeek = new Date().getDay(); // 0=Sun, 1=Mon...
+  const todayDate = new Date().getDate();
+  
+  // Calculate which plan day each day of this week uses
+  const startOfWeek = new Date();
+  startOfWeek.setDate(todayDate - (todayDayOfWeek === 0 ? 6 : todayDayOfWeek - 1));
+  
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startOfWeek);
+    d.setDate(d.getDate() + i);
+    const dayOfYear = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+    const planIdx = dayOfYear % 4;
+    const plan = dailyPlan[planIdx];
+    const isToday = d.getDate() === todayDate && d.getMonth() === new Date().getMonth();
+    const isRest = planIdx === 3;
+    
+    html += `
+      <div class="weekly-day ${isToday ? 'today' : ''} ${isRest ? 'rest' : ''}">
+        <div class="wd-label">${dayLabels[i]}</div>
+        <div class="wd-name">${plan.name}</div>
+        <div style="font-size:9px;">${isRest ? '🛌' : '🏋️'} ${plan.label}</div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// Render today's workout indicator
+function renderWorkoutDayIndicator() {
+  const container = document.getElementById('workoutDayIndicator');
+  const todayIdx = getTodayWorkoutIdx();
+  const plan = dailyPlan[todayIdx];
+  const isRest = todayIdx === 3;
+  
+  if (isRest) {
+    container.innerHTML = `
+      <div class="workout-day-indicator">
+        <div class="wdi-icon">🛌</div>
+        <div class="wdi-info">
+          <div class="wdi-label">今天休息日</div>
+          <div class="wdi-desc">肌肉在休息时生长！好好吃饭、保证睡眠，明天继续训练。</div>
+          <span class="wdi-rest">休息日</span>
+        </div>
+      </div>
+    `;
+  } else {
+    container.innerHTML = `
+      <div class="workout-day-indicator">
+        <div class="wdi-icon">${todayIdx === 0 ? '🔥' : todayIdx === 1 ? '🦵' : '💪'}</div>
+        <div class="wdi-info">
+          <div class="wdi-label">${plan.name} · ${plan.label}</div>
+          <div class="wdi-desc">今日重点：${plan.focus}，共${plan.exercises.length}个动作</div>
+          <div class="wdi-duration">⏱ 预计${plan.duration}</div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// ===== Exercise Timer System =====
+const timerStates = {}; // { exId: { remaining, total, running, intervalId } }
+
+function formatTimer(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function getTimerPercent(exId) {
+  const st = timerStates[exId];
+  if (!st || st.total === 0) return 100;
+  return Math.round((st.remaining / st.total) * 100);
+}
+
+function startTimer(exId) {
+  const ex = exercises.find(e => e.id === exId);
+  if (!ex) return;
+  const total = ex.timerSec || 300;
+  const existing = timerStates[exId];
+  let remaining, runningInterval;
+
+  if (existing && existing.running) {
+    // Pause
+    clearInterval(existing.intervalId);
+    existing.running = false;
+    existing.intervalId = null;
+  } else if (existing && !existing.running) {
+    // Resume
+    remaining = existing.remaining;
+    if (remaining <= 0) return;
+    existing.running = true;
+    runningInterval = setInterval(() => tickTimer(exId), 1000);
+    existing.intervalId = runningInterval;
+  } else {
+    // Start fresh
+    remaining = total;
+    timerStates[exId] = { remaining, total, running: true, intervalId: null };
+    runningInterval = setInterval(() => tickTimer(exId), 1000);
+    timerStates[exId].intervalId = runningInterval;
+  }
+  updateTimerUI(exId);
+}
+
+function tickTimer(exId) {
+  const st = timerStates[exId];
+  if (!st || !st.running) return;
+  st.remaining--;
+  updateTimerUI(exId);
+  if (st.remaining <= 0) {
+    clearInterval(st.intervalId);
+    st.remaining = 0;
+    st.running = false;
+    st.intervalId = null;
+    onTimerDone(exId);
+  }
+}
+
+function resetTimer(exId) {
+  const st = timerStates[exId];
+  if (st && st.intervalId) clearInterval(st.intervalId);
+  const ex = exercises.find(e => e.id === exId);
+  const total = ex ? ex.timerSec || 300 : 300;
+  timerStates[exId] = { remaining: total, total, running: false, intervalId: null };
+  updateTimerUI(exId);
+}
+
+function onTimerDone(exId) {
+  // Play beep
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    [800, 1000, 1200].forEach((freq, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.3, ac.currentTime + i * 0.2);
+      g.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + i * 0.2 + 0.15);
+      o.connect(g); g.connect(ac.destination);
+      o.start(ac.currentTime + i * 0.2);
+      o.stop(ac.currentTime + i * 0.2 + 0.15);
+    });
+  } catch(_) {}
+
+  const ex = exercises.find(e => e.id === exId);
+  showToast(`⏰ ${ex ? ex.name : '练习'} 计时结束！开始下一项`);
+  
+  const card = document.querySelector(`.exercise-card-f[data-ex-id="${exId}"]`);
+  if (card) {
+    card.classList.add('timer-done-flash');
+    setTimeout(() => card.classList.remove('timer-done-flash'), 2000);
+  }
+  updateTimerUI(exId);
+}
+
+function updateTimerUI(exId) {
+  const st = timerStates[exId];
+  const card = document.querySelector(`.exercise-card-f[data-ex-id="${exId}"]`);
+  if (!card) return;
+
+  // Update ring
+  const ring = card.querySelector('.ex-timer-ring-fg');
+  if (ring && st) {
+    const r = 22, circ = 2 * Math.PI * r;
+    const pct = Math.max(0, st.remaining / st.total);
+    ring.setAttribute('stroke-dasharray', `${circ} ${circ}`);
+    ring.setAttribute('stroke-dashoffset', String(circ * (1 - pct)));
+    ring.classList.toggle('danger', pct < 0.2);
+    ring.classList.toggle('warn', pct >= 0.2 && pct < 0.4);
+    ring.classList.toggle('danger', pct < 0.2);
+  }
+
+  // Update display
+  const disp = card.querySelector('.ex-timer-display');
+  if (disp && st) {
+    disp.textContent = formatTimer(st.remaining);
+    disp.classList.toggle('done', st.remaining === 0);
+  }
+
+  // Update buttons
+  const btnStart = card.querySelector('.ex-timer-btn.start');
+  const btnPause = card.querySelector('.ex-timer-btn.pause');
+  if (st) {
+    if (st.remaining === 0) {
+      if (btnStart) { btnStart.style.display = 'none'; }
+      if (btnPause) { btnPause.style.display = 'none'; }
+    } else if (st.running) {
+      if (btnStart) { btnStart.style.display = 'none'; }
+      if (btnPause) { btnPause.style.display = 'flex'; }
+    } else {
+      if (btnStart) { btnStart.style.display = 'flex'; btnStart.textContent = st.remaining < st.total ? '▶' : '▶'; }
+      if (btnPause) { btnPause.style.display = 'none'; }
+    }
+  }
+
+  // Card state classes
+  if (st) {
+    card.classList.toggle('timer-active', st.running && st.remaining > 0);
+    card.classList.toggle('done', st.remaining === 0);
+  }
+}
+
+// Render today's exercises
+function renderExercisesForToday() {
+  const list = document.getElementById('exerciseList');
+  const todayIdx = getTodayWorkoutIdx();
+  const plan = dailyPlan[todayIdx];
+  const isRest = todayIdx === 3;
+  const ws = getWorkoutState();
+  const todayExercises = ws[today] || {};
+  
+  if (isRest) {
+    Object.keys(timerStates).forEach(k => { if (timerStates[k].intervalId) clearInterval(timerStates[k].intervalId); });
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">🛌</div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:4px;">今天是休息日</div>
+        <div style="font-size:12px;">好好休息，让肌肉恢复生长。明天继续加油！</div>
+      </div>
+    `;
+    document.getElementById('workoutProgress').textContent = '休息中';
+    return;
+  }
+  
+  let completed = 0;
+  list.innerHTML = plan.exercises.map(eid => {
+    const ex = exercises.find(e => e.id === eid);
+    if (!ex) return '';
+    const isDone = todayExercises[eid];
+    if (isDone) completed++;
+    const st = timerStates[eid];
+    const remaining = st ? st.remaining : (ex.timerSec || 300);
+    const total = ex.timerSec || 300;
+    const pct = total > 0 ? Math.max(0, remaining / total) : 1;
+    const r = 22, circ = 2 * Math.PI * r;
+    const offset = circ * (1 - pct);
+    const isTimerDone = st && st.remaining === 0;
+    
+    // Build timer row HTML
+    const timerRow = `
+      <div class="ex-timer-row">
+        <div class="ex-timer-ring-wrap">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle class="ex-timer-ring-bg" cx="26" cy="26" r="${r}"/>
+            <circle class="ex-timer-ring-fg ${pct < 0.2 ? 'danger' : pct < 0.4 ? 'warn' : ''}" 
+              cx="26" cy="26" r="${r}" 
+              stroke-dasharray="${circ} ${circ}" 
+              stroke-dashoffset="${offset}"/>
+          </svg>
+          <div class="ex-timer-ring-text">${ex.icon}</div>
+        </div>
+        <div class="ex-timer-info">
+          <div class="ex-timer-display ${isTimerDone ? 'done' : ''}">${formatTimer(remaining)}</div>
+          <div class="ex-timer-label">${isTimerDone ? '✅ 完成！' : '点击开始倒计时'}</div>
+        </div>
+        <div class="ex-timer-btn-wrap">
+          <button class="ex-timer-btn start" data-timer-ex="${eid}" data-action="timer-start"
+            style="${isTimerDone ? 'display:none' : (st && st.running) ? 'display:none' : ''}">▶</button>
+          <button class="ex-timer-btn pause" data-timer-ex="${eid}" data-action="timer-pause"
+            style="${(st && st.running) ? '' : 'display:none'}">⏸</button>
+          <button class="ex-timer-btn reset" data-timer-ex="${eid}" data-action="timer-reset">↺</button>
+        </div>
+      </div>`;
+    
+    return `
+      <div class="exercise-card-f ${isDone ? 'done' : ''} ${(st && st.running) ? 'timer-active' : ''}" data-ex-id="${eid}">
+        <div class="ex-header">
+          <div class="ex-name">${ex.icon} ${ex.name}</div>
+          <span class="ex-target">${ex.target}</span>
+        </div>
+        <div class="ex-detail">
+          <span class="ex-detail-item">📊 ${ex.sets}</span>
+          <span class="ex-detail-item">🔄 ${ex.reps}</span>
+          <span class="ex-detail-item">⏱ ${ex.duration}</span>
+        </div>
+        ${timerRow}
+        <div class="ex-tip">💡 ${ex.tip}</div>
+        <div class="ex-thin-tip">🏃 瘦人训练提示：${ex.thinTip}</div>
+        <div class="ex-actions">
+          <a class="ex-btn ex-btn-video" href="${ex.video}" target="_blank" rel="noopener" onclick="event.stopPropagation();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            看教学视频
+          </a>
+          <button class="ex-btn ex-btn-done ${isDone ? 'is-done' : ''}" data-ex-id="${eid}" data-action="toggle">
+            ${isDone ? '✅ 已完成' : '标记完成'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  document.getElementById('workoutProgress').textContent = `${completed}/${plan.exercises.length}`;
+  
+  // Bind timer buttons
+  list.querySelectorAll('.ex-timer-btn.start').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); startTimer(btn.dataset.timerEx); });
+  });
+  list.querySelectorAll('.ex-timer-btn.pause').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); startTimer(btn.dataset.timerEx); });
+  });
+  list.querySelectorAll('.ex-timer-btn.reset').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); resetTimer(btn.dataset.timerEx); });
+  });
+  
+  // Bind mark-done buttons
+  list.querySelectorAll('.ex-btn-done').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const eid = btn.dataset.exId;
+      const ws = getWorkoutState();
+      if (!ws[today]) ws[today] = {};
+      ws[today][eid] = !ws[today][eid];
+      saveWorkoutState(ws);
+      const allDone = plan.exercises.every(id => ws[today][id]);
+      if (allDone) {
+        showToast('🎉 今日锻炼全部完成！记得补充蛋白质');
+      } else {
+        showToast(ws[today][eid] ? '✅ 动作完成！继续加油' : '已取消完成');
+      }
+      renderExercisesForToday();
+    });
+  });
+}
+
+// Render all 9 exercises list
+function renderAllExercises() {
+  const container = document.getElementById('allExercises');
+  container.innerHTML = exercises.map(ex => `
+    <div class="all-ex-item">
+      <div class="all-ex-icon">${ex.icon}</div>
+      <div>
+        <div class="all-ex-name">${ex.name}</div>
+        <div class="all-ex-target">${ex.target} · ${ex.sets} · ${ex.reps}</div>
+      </div>
+      <a class="all-ex-link" href="${ex.video}" target="_blank" rel="noopener">视频教程 →</a>
+    </div>
+  `).join('');
+}
+
+// Render thin person fitness tips
+function renderThinTips() {
+  const container = document.getElementById('thinTipsList');
+  const tips = [
+    '热量盈余是关键：每天多吃300-500大卡，优先蛋白质（鸡蛋、鸡胸、牛奶、鱼肉），其次优质碳水（米饭、红薯、燕麦）',
+    '训练后30分钟补充蛋白质：一杯牛奶+两个鸡蛋或一勺蛋白粉，这时肌肉吸收效率最高',
+    '不要做太多有氧：跑步、跳绳控制在每周1-2次、每次不超过20分钟，否则消耗你本就不多的热量',
+    '保证8小时睡眠：肌肉在睡眠中修复生长，熬夜会直接抵消训练效果',
+    '渐进超负荷：每周尝试增加1-2次反复或延长5秒静态保持时间，让肌肉持续受刺激',
+    '动作质量＞数量：你不需要练到力竭。每组最后2次感觉"有点吃力"就正好',
+    '核心先行：你的私教安排侧重核心稳定和臀腿——这些是大肌群，练好它们身体整体代谢会提升',
+  ];
+  container.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+}
+
+// ===== Init =====
+updateHeader();
+renderTasks();
+renderEnglishWords();
+renderStreak();
+renderJobs();
+loadLearningProgress();
+renderLearningPath();
+renderAITools();
+renderResources();
+renderWeeklyPlanMini();
+renderWorkoutDayIndicator();
+renderExercisesForToday();
+renderAllExercises();
+renderThinTips();
+
+// Refresh jobs button
+document.getElementById('refreshJobsBtn').addEventListener('click', () => {
+  const btn = document.getElementById('refreshJobsBtn');
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = '<span style="display:inline-block; animation:spin 1s linear infinite;">⟳</span> 正在获取最新岗位...';
+  btn.style.opacity = '0.7';
+  
+  setTimeout(() => {
+    const platforms = [
+      { name: '智联招聘', url: 'https://m.zhaopin.com/search/kw99QL4RSEp8W_city654' },
+      { name: 'BOSS直聘', url: 'https://www.zhipin.com/web/geek/job?query=产品经理&city=101210400' },
+      { name: '猎聘', url: 'https://m.liepin.com/city-ningbo/zpchanpinjingli/' },
+      { name: '51job', url: 'https://m.51job.com/search?keyword=产品经理&jobArea=080200' },
+    ];
+    
+    // Open the primary platform (智联 - mobile friendly)
+    window.open(platforms[0].url, '_blank');
+    
+    btn.innerHTML = originalHTML;
+    btn.style.opacity = '1';
+    showToast('已打开智联招聘最新宁波PM岗位，点击下方"更多岗位"可查看其他平台');
+    
+    setTimeout(() => {
+      if (confirm('是否同时打开BOSS直聘、猎聘、51job查看更多在招岗位？')) {
+        window.open(platforms[1].url, '_blank');
+        window.open(platforms[2].url, '_blank');
+        window.open(platforms[3].url, '_blank');
+      }
+    }, 1200);
+  }, 800);
+});
+</script>
+
+</body>
+</html>
